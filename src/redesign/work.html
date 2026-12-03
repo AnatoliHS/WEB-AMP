@@ -1,0 +1,62 @@
+---
+title: "Redesign preview · Work | Case Studies | AMP Visual Media"
+description: "Real projects from real clients: the case studies, the film and the numbers behind the AMP Growth System."
+---
+{#- Work, the reference site's Work page: a huge title and a line, then every case study as a full-width card (the
+    homepage only previews them in its sideways carousel), then the proof (film, numbers, quote) and the two other
+    main pages. The footer carries the contact form. -#}
+{%- set arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' -%}
+<section class="rd-section rd-phero">
+  <div class="rd-wrap">
+    <div class="rd-work-hero">
+      {#- A field of dots in the logo's diagonal stripes (grainy still, drawn by utils/redesign-hero-art.mjs) -#}
+      <img class="rd-dots" src="/redesign/art/dots.webp" alt="" width="1000" height="1000" fetchpriority="high">
+      <span class="rd-kicker">Work</span>
+      <h1 class="rd-mega" data-split>Real work. <em>Real results.</em></h1>
+    </div>
+    <p class="rd-lead is-muted" data-reveal>Every project here started as a job a client was proud of. We turned each one into a story that sells.</p>
+  </div>
+</section>
+
+<!-- The case studies, one full-width card each -->
+<section class="rd-section rd-cases-sec" id="cases" data-chapter="Case studies">
+  <div class="rd-wrap">
+    <ol class="rd-cases">
+      {%- for cs in collections.caseStudies %}
+      <li data-reveal>
+        <a href="/redesign/case-studies/{{ cs.fileSlug }}/" class="rd-case">
+          <span class="rd-case-img"><img src="{{ (cs.data.card_image or cs.data.hero_image) | e }}" alt="{{ (cs.data.card_alt or cs.data.hero_alt) | e }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async"></span>
+          <span class="rd-case-body">
+            <span class="rd-case-num">0{{ loop.index }}</span>
+            <span class="rd-case-title">{{ cs.data.client | e }}.</span>
+            <span class="rd-case-lead">{{ cs.data.lead | e }}</span>
+            <span class="rd-case-tags">
+              {%- for d in cs.data.details %}{% if d.label == "Industry" or d.label == "Deliverable" %}<span>{{ d.value | e }}</span>{% endif %}{% endfor %}
+            </span>
+          </span>
+          <span class="rd-arrow" aria-hidden="true">{{ arrowSvg | safe }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+{% include "redesign/parts/proof.njk" %}
+
+<section class="rd-section">
+  <div class="rd-wrap">
+    <div class="rd-duo">
+      <a href="/redesign/solutions/" class="rd-dcard" style="background: var(--paper)" data-reveal>
+        <span class="rd-dcard-label">Solutions</span>
+        <span class="rd-dcard-title">What we can build for you.</span>
+        <span class="rd-arrow" aria-hidden="true">{{ arrowSvg | safe }}</span>
+      </a>
+      <a href="/redesign/approach/" class="rd-dcard is-dark" data-reveal>
+        <span class="rd-dcard-label">Approach</span>
+        <span class="rd-dcard-title">How one project becomes an engine.</span>
+        <span class="rd-arrow" aria-hidden="true">{{ arrowSvg | safe }}</span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+{#- Selected work: the title stays put while the case studies slide past sideways as the page scrolls (pinned by rd.js
+    on wide screens; phones swipe). The card nearest the middle comes forward (full size, full light, its photo drifting
+    against the motion); the others sit back and fade towards the edges. The counter and client name on the right follow
+    the card in front. Ends on a cream card that asks for the next project. -#}
+{%- set works = collections.caseStudies -%}
+{%- set total = (works | length) + 1 -%}
+<section class="rd-hwork" id="work" data-hscroll data-chapter="Selected work">
+  <div class="rd-hwork-stage">
+    <div class="rd-wrap rd-hwork-head">
+      <div class="rd-hwork-title">
+        <h2 class="rd-h2" data-split>Selected work.</h2>
+        <a href="/redesign/work/" class="rd-link">See all the work <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="rd-hwork-meta" aria-hidden="true">
+        <span class="rd-hwork-count"><b data-hwork-now>01</b><span> / {{ "0" if total < 10 }}{{ total }}</span></span>
+        <span class="rd-hwork-name" data-hwork-name>{{ works[0].data.client if works.length else "Your project" }}</span>
+      </p>
+    </div>
+    <div class="rd-hwork-track" data-hscroll-track>
+      {%- for cs in works %}
+      <a href="/redesign/case-studies/{{ cs.fileSlug }}/" class="rd-wcard" data-name="{{ cs.data.client | e }}">
+        <span class="rd-wcard-img"><img src="{{ (cs.data.card_image or cs.data.hero_image) | e }}" alt="{{ (cs.data.card_alt or cs.data.hero_alt) | e }}" loading="lazy" decoding="async"></span>
+        <div class="rd-wcard-body">
+          <span class="rd-wcard-num">0{{ loop.index }}</span>
+          <h3 class="rd-wcard-title">{{ cs.data.client | e }}.<span>{{ cs.data.lead | e }}</span></h3>
+        </div>
+        <span class="rd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      {%- endfor %}
+      <a href="#contact" class="rd-wcard rd-wcard--cta" data-name="Your project">
+        <span class="rd-kicker">Your project</span>
+        <h3 class="rd-wcard-title">Could be next.<span>Got a job you're proud of? Let's make it sell.</span></h3>
+        <span class="rd-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+{#- The contact form, used once per page: in the footer, or in the contact page's own section. Same endpoint and
+    Turnstile check as the live site's (the checks live in rd.js). -#}
+<form class="rd-form" action="/api/contact" method="post" novalidate data-contact-form data-fallback-email="{{ contact.email }}">
+  <div class="rd-field">
+    <label for="rd-name">Name</label>
+    <input id="rd-name" name="name" type="text" autocomplete="name" required>
+    <p class="rd-error" aria-live="polite"></p>
+  </div>
+  <div class="rd-field">
+    <label for="rd-email">Email</label>
+    <input id="rd-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required>
+    <p class="rd-error" aria-live="polite"></p>
+  </div>
+  <div class="rd-field">
+    <label for="rd-message">What's going on?</label>
+    <textarea id="rd-message" name="message" rows="4" required></textarea>
+    <p class="rd-error" aria-live="polite"></p>
+  </div>
+  <div class="cf-turnstile" data-sitekey="{{ contact.turnstileSiteKey }}" data-theme="dark" data-size="flexible"
+       data-callback="contactTurnstileDone" data-expired-callback="contactTurnstileExpired"
+       data-timeout-callback="contactTurnstileExpired" data-error-callback="contactTurnstileFailed"></div>
+  <div class="rd-form-error" role="alert" hidden></div>
+  <button type="submit" class="rd-btn rd-form-submit">Send message</button>
+  <div class="rd-form-success" role="status" tabindex="-1" hidden>
+    <p class="rd-form-success-title">Message sent.</p>
+    <p>Thanks for reaching out. We'll reply within one business day.</p>
+  </div>
+</form>

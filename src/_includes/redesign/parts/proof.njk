@@ -1,0 +1,37 @@
+{#- Proof: the film, the numbers, the client in his own words. Lives on the Work page; the homepage hero links here. -#}
+<section class="rd-section" id="proof" data-chapter="Proof">
+  <div class="rd-wrap">
+    <div class="rd-head rd-head--split">
+      <h2 class="rd-h2" data-split>Proof, <em>in action.</em></h2>
+      <p class="rd-lead is-muted" data-reveal>We ran the full system for Davidson Smart Solutions. One project became a case study, a content library and a landing page that's live and working.</p>
+    </div>
+
+    {#- HEVC first (needs the full codec string, or browsers skip it), H.264 as the fallback -#}
+    <figure class="rd-film" data-film data-reveal>
+      <video controls playsinline preload="metadata" poster="/images/sales/film/crimson-poster.jpg" aria-label="Crimson Cider case study film">
+        <source src="/images/sales/film/Crimson-Cider-Case-Study.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90, mp4a.40.2"'>
+        <source src="/images/sales/film/Crimson-Cider-Case-Study-h264.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="rd-film-play" hidden>
+        <span class="rd-film-play-in">
+          <span class="rd-film-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
+          <b>Watch the film<small>Crimson Cider case study · 1:10</small></b>
+        </span>
+      </button>
+    </figure>
+
+    <div class="rd-tiles">
+      <div class="rd-tile" data-reveal><b data-count="1">1</b><p>project became a full library of video, photo and ad content</p></div>
+      <div class="rd-tile" data-reveal><b data-count="3">3</b><p>funnel stages running at once, each with its own message</p></div>
+      <div class="rd-tile" data-reveal><b data-count="1">1</b><p>destination for every ad: the landing page</p></div>
+    </div>
+
+    <figure class="rd-quote">
+      <blockquote data-words>“Thanks to Amp, we went from creative chaos to total strategic clarity. I am now completely confident that we are executing what is best for our business.”</blockquote>
+      <figcaption data-reveal>
+        <img src="/images/justin-davidson.jpg" alt="" width="56" height="56" loading="lazy">
+        <span><b>Justin Davidson</b>Davidson Smart Solutions</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>

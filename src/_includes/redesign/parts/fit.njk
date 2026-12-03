@@ -1,0 +1,31 @@
+{#- Who it's for: the live page's dark panel (black-and-white photo fading into black, a huge amber headline in
+    capitals, the two lists, an amber call to action), made bigger. The panel opens out to the full width as it
+    scrolls in (--p, set by rd.js on [data-grow]). Reads fitTitle, fitLede, fitImg, fitLine (optional), fit.yes, fit.no. -#}
+{%- set fit = fit or amp.fit %}{% set fitTitle = fitTitle or amp.fitTitle %}{% set fitLede = fitLede or amp.fitLede %}{% set fitImg = fitImg or amp.fitImg %}{% set fitLine = fitLine or (amp.fitLine if fit == amp.fit else "") -%}
+<section class="rd-fitx" id="fit" data-grow data-chapter="Who it's for">
+  <div class="rd-fitx-panel">
+    <div class="rd-fitx-photo" aria-hidden="true"><img src="{{ fitImg }}" alt="" loading="lazy" decoding="async"></div>
+    <div class="rd-fitx-body">
+      <span class="rd-fitx-label">Who it's for</span>
+      <h2 class="rd-fitx-title" data-split>{{ fitTitle | safe }}</h2>
+      <p class="rd-fitx-lede" data-reveal>{{ fitLede | safe }}</p>
+      <div class="rd-fitx-cols">
+        <div data-reveal>
+          <span class="rd-fitx-label is-yes">You're a fit if</span>
+          <ul class="rd-fitx-list">{% for item in fit.yes %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+        <div data-reveal style="--d: .1s">
+          <span class="rd-fitx-label">Not yet if</span>
+          <ul class="rd-fitx-list is-no">{% for item in fit.no %}<li>{{ item }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+      <div class="rd-fitx-cta" data-reveal>
+        <a href="#contact" class="rd-fitx-btn">Sounds like you? Book a call <span aria-hidden="true">→</span></a>
+        <span>Not ready? Start with an AMP Deck™ session.</span>
+      </div>
+      {%- if fitLine %}
+      <p class="rd-fitx-line">{{ fitLine | safe }}</p>
+      {%- endif %}
+    </div>
+  </div>
+</section>

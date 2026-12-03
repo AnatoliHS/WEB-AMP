@@ -1,0 +1,272 @@
+{
+  "steps": [
+    {
+      "name": "Discovery",
+      "verb": "Find the gap",
+      "line": "We map how customers find you and where they slip away.",
+      "items": [
+        "AMP Deck™ session",
+        "Customer journey audit",
+        "Competitor scan",
+        "Project selection",
+        "Story plan",
+        "Shoot plan"
+      ]
+    },
+    {
+      "name": "Media Day",
+      "verb": "Film the work",
+      "line": "One focused shoot of your team, your work and your customer.",
+      "items": [
+        "Case study film",
+        "Customer interview",
+        "Team portraits",
+        "The work in action",
+        "Ad footage",
+        "Behind the scenes"
+      ]
+    },
+    {
+      "name": "Website",
+      "verb": "Build the page",
+      "line": "A landing page built around your film, made to convert.",
+      "items": [
+        "Landing page",
+        "Services",
+        "Proof & results",
+        "Lead form",
+        "Click to call",
+        "Speed & search"
+      ]
+    },
+    {
+      "name": "Ads",
+      "verb": "Bring in leads",
+      "line": "Targeted campaigns that turn the right people into leads.",
+      "items": [
+        "Paid campaigns",
+        "Reels & cut-downs",
+        "Retargeting",
+        "Lead tracking",
+        "Monthly reporting",
+        "Refinement"
+      ]
+    }
+  ],
+  "details": [
+    {
+      "what": "Every engagement starts here. An AMP Deck™ session finds where your pipeline is leaking before anything is built. Then we pick the project worth telling and plan the story and the shoot.",
+      "out": "A roadmap and a shoot plan",
+      "chips": [
+        "$750, credited back",
+        "Dates set at kickoff"
+      ],
+      "includes": [
+        "A working session that finds where your pipeline is leaking. $750, credited back if you go ahead within 60 days.",
+        "How customers find you today, from first search to first call, and where they drop off.",
+        "What your competitors show online, so your story stands apart from theirs.",
+        "The standout project worth telling, and the customer who's happy to talk about it.",
+        "What the film says and who says it: you, your team and your customer, in their own words.",
+        "Who, where and when for Media Day, planned around your schedule."
+      ]
+    },
+    {
+      "what": "Our sister company Mind Fusion captures everything in one focused shoot, planned around your schedule. One media day makes a library: the same footage is cut for every stage of the funnel.",
+      "out": "A raw content library",
+      "chips": [
+        "One focused shoot",
+        "Planned around your work"
+      ],
+      "includes": [
+        "The hero film: the project, the problem you solved and why it mattered. It leads your page.",
+        "Your customer on camera, telling the story in their own words.",
+        "Clean portraits of your people, for the page, your Google profile and socials.",
+        "Your team, tools and process in action, so a buyer sees exactly how you work.",
+        "Extra shots planned for the ads, so every cut-down has what it needs.",
+        "Candid moments from the day, for posts that feel real."
+      ]
+    },
+    {
+      "what": "We cut the footage for each stage and build one page with one job: turn a stranger into a lead. No menu, no side roads. It answers their questions in order, then asks them to get in touch.",
+      "out": "Final edits and a live page",
+      "chips": [
+        "One page, one action",
+        "2.5s mobile target"
+      ],
+      "cutsTitle": "The cuts, by stage",
+      "cuts": [
+        {
+          "t": "Hook cut-downs",
+          "d": "15–30s · vertical & square"
+        },
+        {
+          "t": "Story cuts",
+          "d": "45–90s"
+        },
+        {
+          "t": "Process explainer",
+          "d": "About 60s"
+        },
+        {
+          "t": "Offer video",
+          "d": "About 30s, with the ask"
+        }
+      ],
+      "includes": [
+        "One page built for someone who has never heard of you: who you are, what you did, how to reach you.",
+        "What you offer, in plain language, each with one clear next step.",
+        "The case study and its results up front, so the proof does the selling.",
+        "A simple form that captures leads at 10 pm, not just during office hours.",
+        "A call button always in reach on a phone, where 60%+ of visitors arrive.",
+        "Built to load in about 2.5 seconds on mobile, with search basics done from day one."
+      ]
+    },
+    {
+      "what": "Ads and posts bring people in, and every one points to your page. Each audience gets its own cut, from a short hook for strangers to the offer for people ready to buy. We track every lead and refine what's working.",
+      "out": "A running funnel and reporting",
+      "chips": [
+        "Ad spend set by you",
+        "Dates set at kickoff"
+      ],
+      "stagesTitle": "Every audience, its own cut",
+      "stages": [
+        {
+          "t": "Seen",
+          "d": "Cold · never heard of you · stop the scroll"
+        },
+        {
+          "t": "Trusted",
+          "d": "Warm · seen you, not yet sure · show the proof"
+        },
+        {
+          "t": "Converted",
+          "d": "Ready · visited, not yet in touch · ask for the call"
+        }
+      ],
+      "includes": [
+        "Google search and Meta ads aimed at the people who buy what you sell.",
+        "Short vertical and square edits that stop the scroll and earn the click.",
+        "Longer story cuts for people who watched, so you feel familiar before they call.",
+        "Every new lead traced back to the ad that brought it in.",
+        "A clear dashboard, so you always see where the money goes and what it brought.",
+        "Ongoing tests and tweaks, so results improve over time."
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "what": "Quote request",
+      "when": "Tue 9:00",
+      "source": "Instagram reel"
+    },
+    {
+      "what": "Discovery call booked",
+      "when": "Wed 4:30",
+      "source": "Google search"
+    },
+    {
+      "what": "Callback requested",
+      "when": "Today",
+      "source": "Retargeting",
+      "urgent": true
+    },
+    {
+      "what": "Project inquiry",
+      "when": "Thu 3:15",
+      "source": "Case study film"
+    }
+  ],
+  "pieces": [
+    {
+      "name": "The Case Study",
+      "desc": "We find the project worth telling, interview you and your customer, and shape the story of what you did and why it mattered.",
+      "img": "/images/sales/case-study-interview-on-camera.jpg",
+      "short": "Story & interview"
+    },
+    {
+      "name": "Hero Video",
+      "desc": "The main case study film. Featured on your landing page and built to make a stranger trust you.",
+      "img": "/images/uploads/davidson-smart-home-kitchen-tablet-control.jpg",
+      "short": "The main film"
+    },
+    {
+      "name": "Cut-Downs & Ads",
+      "desc": "Short edits of the hero video in vertical and horizontal formats, cut to run as paid ads.",
+      "img": "/images/uploads/davidson-smart-home-infinity-pool.jpg",
+      "short": "Vertical & horizontal ads"
+    },
+    {
+      "name": "Photo Library",
+      "desc": "Stills from the shoot plus high-res frame grabs, ready for your website, socials and print.",
+      "img": "/images/uploads/davidson-smart-home-consultation.jpg",
+      "short": "Stills & frame grabs"
+    },
+    {
+      "name": "The Landing Page",
+      "desc": "A focused sales page built around the case study. Visitors see what you can do, then get a clear path to get in touch.",
+      "img": "/images/uploads/davidson-network-switch-close-up.jpg",
+      "short": "One page, one action"
+    },
+    {
+      "name": "The Paid Funnel",
+      "desc": "Top, middle and bottom of funnel campaigns that build awareness, nurture interest and drive conversions.",
+      "img": "/images/uploads/davidson-smart-business-cider-taproom.jpg",
+      "short": "Top, middle & bottom"
+    }
+  ],
+  "fit": {
+    "yes": [
+      "You run a service business, trade, manufacturer or B2B company",
+      "You have a standout project with real results",
+      "You have a customer happy to talk about it",
+      "You are ready to grow beyond referrals"
+    ],
+    "no": [
+      "You don't have a finished project to show yet",
+      "You want one-off content with no plan to put it to work",
+      "You would rather run stock footage and generic ads"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "What does it cost?",
+      "stat": "$20K",
+      "statLabel": "Starting price, + HST",
+      "a": "The full system starts at $20,000. One engagement covers the story and strategy, media production, the landing page, the ads themselves and the funnel launch. Ad spend is separate. Pricing is exclusive of HST."
+    },
+    {
+      "q": "Is ad spend included?",
+      "stat": "Extra",
+      "statLabel": "Ad spend, set to your goals",
+      "a": "No. We make and run the ads, but the budget you pay the ad platforms to show them is separate. It's set to your goals, so you stay in control."
+    },
+    {
+      "q": "How do we start?",
+      "stat": "$750",
+      "statLabel": "AMP Deck™, credited back",
+      "a": "Every engagement starts with an AMP Deck™ session ($750), so we diagnose where your pipeline is leaking before we build anything. The fee is credited toward your package when you move forward within 60 days."
+    },
+    {
+      "q": "How long does it take?",
+      "stat": "4",
+      "statLabel": "Phases, dates set at kickoff",
+      "a": "Four phases: Discovery, Media Day, Edit & Build, then Launch & Optimize. Each phase has a clear owner and deliverable, and exact dates are set together at kickoff."
+    },
+    {
+      "q": "What do we need to bring?",
+      "stat": "1",
+      "statLabel": "Project + a happy customer",
+      "a": "A standout project and a customer who is happy to talk about it. We plan the story, the shoot and everything after it."
+    },
+    {
+      "q": "Who does the filming?",
+      "stat": "1",
+      "statLabel": "Focused shoot by Mind Fusion",
+      "a": "Our sister company Mind Fusion captures the media in one focused shoot. AMP turns it into proof and gets your message in front of the people who buy."
+    }
+  ],
+  "fitTitle": "For great work nobody's seen.",
+  "fitLede": "Built for businesses that do great work but still rely on word of mouth. If that's you, we turn one project into a <b>steady flow of new leads.</b>",
+  "fitImg": "/images/strategic-content-seo.avif",
+  "fitLine": "<b>One project</b> · one story · <b>every channel</b> · new leads"
+}

@@ -1,0 +1,119 @@
+{#- How it works: the AMP Deck. Four playing cards, one per step, in the logo's colours (light to dark). Their faces are
+    one grainy scene with the sun rising card by card (drawn by utils/redesign-hero-art.mjs). While the
+    section is pinned they swing along an arc; each one flips to show what's inside as its step arrives, and the copy
+    on the left follows. Any card opens its step sheet. Reads the page's `steps` and `details` (plus `requests` for
+    the Ads sheet). A page without its own
+    `processTitle` (home) has no section title: the step names take its place, larger, and The AMP Deck is linked
+    under the cards. Without JS or with reduced motion: the four card backs in a row, and the steps as a list. -#}
+{#- c = the card's colour, fg = its top corner number, t = the step title on the left in the card's colour (the logo red is lifted
+    a touch, to #bf2a1a, so a title on the black ground stays readable) -#}
+{#- Pages without their own steps use the shared ones (src/_data/amp.json) -#}
+{%- set steps = steps or amp.steps %}{% set details = details or amp.details %}{% set requests = requests or amp.requests -%}
+{#- Wherever a step's text names the AMP Deck, it links to its site -#}
+{%- set deckLink = '<a class="rd-decklink" href="https://theampdeck.com/" target="_blank" rel="noopener">AMP Deck™<span class="rd-visually-hidden"> (opens in a new tab)</span></a>' -%}
+{%- set faces = [
+  { c: "var(--sand)", fg: "var(--black)", t: "var(--sand)" },
+  { c: "var(--amber)", fg: "var(--black)", t: "var(--amber)" },
+  { c: "var(--orange)", fg: "var(--black)", t: "var(--orange)" },
+  { c: "var(--red)", fg: "var(--paper)", t: "#bf2a1a" }
+] -%}
+<section class="rd-deck{% if not processTitle %} rd-deck--steps{% endif %}" id="process" data-deck data-chapter="How it works">
+  <div class="rd-deck-stage">
+    <div class="rd-deck-copy">
+      <div class="rd-deck-head rd-wrap">
+        {%- if processTitle %}
+        <span class="rd-kicker">How it works</span>
+        <h2 class="rd-h2" data-split>{{ processTitle }}</h2>
+        {%- else %}
+        <h2 class="rd-kicker">How it works</h2>
+        {%- endif %}
+      </div>
+      <div>
+        <div class="rd-deck-steps">
+          {%- for s in steps %}{% set d = details[loop.index0] %}
+          <div class="rd-deck-step{% if loop.first %} is-on{% endif %}" style="--t: {{ faces[loop.index0].t }}; --tf: {{ faces[loop.index0].fg }}" data-deck-step>
+            <p class="rd-deck-step-kicker"><span>Step 0{{ loop.index }}</span><span>{{ s.verb }}</span></p>
+            <h3 class="rd-deck-step-name">{{ s.name }}</h3>
+            <p>{{ d.what | replace("AMP Deck™", deckLink) | safe }}</p>
+            <ul class="rd-deck-step-out"><li>{{ d.out }}</li>{% for c in d.chips %}<li>{{ c }}</li>{% endfor %}</ul>
+            <button type="button" class="rd-btn rd-deck-open" data-sheet-open="{{ loop.index0 }}">What's included <span class="rd-btn-arrow" aria-hidden="true">→</span></button>
+          </div>
+          {%- endfor %}
+        </div>
+        <div class="rd-deck-progress" aria-hidden="true">{% for s in steps %}<i data-deck-bar></i>{% endfor %}</div>
+      </div>
+    </div>
+
+    <div class="rd-deck-cards">
+      {%- for s in steps %}{% set f = faces[loop.index0] %}{% set n = loop.index %}
+      <div class="rd-deck-card" data-deck-card style="--c: {{ f.c }}; --fg: {{ f.fg }}">
+        <div class="ac">
+          <div class="ac-inner">
+            <div class="ac-face ac-front">
+              <img class="ac-art" src="/redesign/art/card-{{ n }}.webp" alt="" width="1000" height="1400" loading="lazy" decoding="async">
+              <span class="ac-corner ac-corner--tl">0{{ n }}</span>
+              <span class="ac-corner ac-corner--br">0{{ n }}</span>
+            </div>
+            <div class="ac-face ac-back">
+              <div class="ac-back-top"><span>0{{ n }} · What's inside</span><img src="/images/amp-logo.png" alt=""></div>
+              <span class="ac-name">{{ s.name }}</span>
+              <ul class="ac-list">
+                {%- for item in s.items %}<li>{{ item }}</li>{% endfor %}
+              </ul>
+              <div class="ac-count"><span><b>{{ s.items | length }}</b> deliverables</span><span>Tap for details</span></div>
+            </div>
+          </div>
+        </div>
+        <button type="button" data-sheet-open="{{ loop.index0 }}" aria-label="What's included in {{ s.name }}"></button>
+      </div>
+      {%- endfor %}
+    </div>
+    {%- if not processTitle %}
+    <a class="rd-deck-link" href="https://theampdeck.com/" target="_blank" rel="noopener">The AMP Deck <span aria-hidden="true">↗</span><span class="rd-visually-hidden">(opens in a new tab)</span></a>
+    {%- endif %}
+  </div>
+</section>
+
+{#- The step sheet: everything a step covers, with the long descriptions from `details[].includes` -#}
+<dialog data-lenis-prevent class="rd-sheet" data-sheet aria-label="Step details">
+  <button type="button" class="rd-sheet-close" data-sheet-close aria-label="Close">×</button>
+  {%- for s in steps %}{% set d = details[loop.index0] %}{% set f = faces[loop.index0] %}{% set n = loop.index %}
+  <article class="rd-sheet-card" style="--c: {{ f.c }}; --fg: {{ f.fg }}; --t: {{ f.t }}" data-sheet-view hidden>
+    <header class="rd-sheet-head">
+      <img src="/redesign/art/sheet-{{ n }}.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async">
+      <div>
+        <span class="rd-sheet-k">Step 0{{ n }} · {{ s.verb }}</span>
+        <h2>{{ s.name }}</h2>
+        <p>{{ d.what | replace("AMP Deck™", deckLink) | safe }}</p>
+      </div>
+    </header>
+    <div class="rd-sheet-side">
+      <div class="rd-sheet-out"><span>You leave with</span><b>{{ d.out }}</b></div>
+      <ul class="rd-sheet-chips">{% for c in d.chips %}<li>{{ c }}</li>{% endfor %}</ul>
+      {%- if d.cuts %}
+      <div class="rd-sheet-extra"><span>{{ d.cutsTitle }}</span><ul>{% for c in d.cuts %}<li><b>{{ c.t }}</b><em>{{ c.d }}</em></li>{% endfor %}</ul></div>
+      {%- endif %}
+      {%- if d.stages %}
+      <div class="rd-sheet-extra"><span>{{ d.stagesTitle }}</span><ul>{% for c in d.stages %}<li><b>{{ c.t }}</b><em>{{ c.d }}</em></li>{% endfor %}</ul></div>
+      {%- endif %}
+      {%- if n == 4 and requests %}
+      <ul class="rd-feed" aria-label="Example: leads arriving, each tagged with the ad that brought it in">
+        {%- for r in requests %}<li{% if r.urgent %} class="is-urgent"{% endif %}><i></i><span><b>{{ r.what }}</b>{{ r.when }}</span><em>{{ r.source }}</em></li>{% endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+    <ol class="rd-sheet-list">
+      {%- for item in (d.includes or s.items) %}<li>{{ item }}</li>{% endfor %}
+    </ol>
+    <nav class="rd-sheet-nav" aria-label="Steps">
+      <button type="button" data-sheet-go="-1"{% if n == 1 %} hidden{% endif %}>← {{ steps[n - 2].name if n > 1 }}</button>
+      <span class="rd-num">0{{ n }} / 0{{ steps | length }}</span>
+      {%- if n < steps | length %}
+      <button type="button" data-sheet-go="1">{{ steps[n].name }} →</button>
+      {%- else %}
+      <a href="#contact" class="rd-btn" data-sheet-close>Book a call <span class="rd-btn-arrow" aria-hidden="true">→</span></a>
+      {%- endif %}
+    </nav>
+  </article>
+  {%- endfor %}
+</dialog>

@@ -1,0 +1,154 @@
+---
+title: "Redesign preview · Solutions | Brand, Websites, SEO & Paid Ads | AMP Visual Media"
+description: "Brand identity, websites, and SEO & paid ads. Three disciplines, one strategy: use one, or let them work together as the AMP Growth System."
+original: "/services/"
+# The three solutions (our services). Taglines from the live Services page (src/services.html); descriptions trimmed to
+# fit the cards. `items` are the five solutions listed on each service's own page.
+services:
+  - name: "Brand Identity"
+    href: "/redesign/brand-identity/"
+    img: "/images/brand-identity.avif"
+    tagline: "Strategy meets design."
+    desc: "Your brand is more than a logo. We craft clear, compelling identities that make you the trusted choice in your industry."
+    items:
+      - { t: "Brand Strategy", d: "Define your vision, values, and positioning so your brand has a clear foundation." }
+      - { t: "Visual Identity Systems", d: "Logos, typography, colors, and design assets that feel bold and cohesive." }
+      - { t: "Messaging Frameworks", d: "Documented voice and tone guides so your team speaks with clarity." }
+      - { t: "Collateral & Templates", d: "Ready-to-use decks, reports, and social assets that carry your identity everywhere." }
+      - { t: "Ongoing Evolution", d: "Brand audits and refreshes to ensure your look and feel grows with you." }
+  - name: "Websites"
+    href: "/redesign/websites/"
+    img: "/images/websites.jpg"
+    tagline: "Your hardest working salesperson."
+    desc: "Sites that attract the right audience and turn visitors into leads, so your website works as hard as you do."
+    items:
+      - { t: "Website & Funnel Design", d: "Conversion-focused websites that guide prospects seamlessly from interest to action." }
+      - { t: "Content Integration", d: "Video, blogs, and resources built right into the site to showcase expertise." }
+      - { t: "Lead Capture Systems", d: "Forms, downloads, and booking tools that grow your pipeline." }
+      - { t: "Strategically Designed", d: "Clear, confidence-building layouts that accelerate decision-making." }
+      - { t: "Performance Optimization", d: "SEO, analytics, and CRO built in from day one." }
+  - name: "SEO & Paid Ads"
+    href: "/redesign/services-seo/"
+    img: "/images/SEO.avif"
+    tagline: "Turn clicks into clients."
+    desc: "Targeted campaigns across search, social and display, backed by data and story. Not just traffic: results."
+    items:
+      - { t: "Paid Search Campaigns", d: "Capture demand with targeted Google Ads that deliver leads at the right moment." }
+      - { t: "Social Media Ads", d: "Build awareness and drive conversions through Meta, Instagram, and LinkedIn campaigns." }
+      - { t: "Remarketing Systems", d: "Re-engage warm audiences with tailored ads that convert interest into action." }
+      - { t: "Campaign Analytics Dashboards", d: "Transparent, real-time dashboards so you always see where your money’s going." }
+      - { t: "Conversion Optimization", d: "Ongoing testing, refinement, and funnel tweaks to increase results over time." }
+# How we work, whichever solution you pick (drawn from the homepage's "Why AMP" and the step details)
+principles:
+  - { t: "One team, one roof.", d: "Strategy, production, web and ads in one place in Belleville, so your story stays sharp from the first interview to the final click." }
+  - { t: "Proof over promises.", d: "We build around real work you've done and real customers saying so, not stock footage and generic claims." }
+  - { t: "Every piece has a job.", d: "Nothing is made just to look good. Every asset points somewhere and asks for something." }
+  - { t: "You see the numbers.", d: "Every lead traced back to what brought it in, with a clear view of where the money goes." }
+---
+{#- Solutions (our services), the reference site's Solutions page: a huge title, the photo opening out, the three
+    solutions as stacking cards, then what's in each (the expanded part the homepage doesn't have), how we work,
+    and the full system (→ Approach). The footer carries the contact form. -#}
+{%- set arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' -%}
+<section class="rd-section rd-phero">
+  <div class="rd-wrap">
+    <div class="rd-sol-hero">
+      {#- Three bars, one per solution (grainy still, drawn by utils/redesign-hero-art.mjs) -#}
+      <img class="rd-levels" src="/redesign/art/bars.webp" alt="" width="1000" height="1000" fetchpriority="high">
+      <span class="rd-kicker">Solutions</span>
+      <h1 class="rd-mega" data-split>Built to grow <em>your brand.</em></h1>
+    </div>
+    <p class="rd-lead is-muted" data-reveal>Strategy, storytelling and scalable systems. From first idea to final click, every offering is built to clarify your voice and bring in the right people.</p>
+  </div>
+</section>
+
+<section class="rd-grow" data-grow aria-hidden="true">
+  <div class="rd-grow-frame"><img src="/images/amp-hero.jpg" alt="" decoding="async" style="object-position: 50% 30%"></div>
+</section>
+
+<section class="rd-section" id="solutions" data-chapter="Solutions">
+  <div class="rd-wrap">
+    <div class="rd-head rd-head--split">
+      <h2 class="rd-h2" data-split>Three solutions. <em>One strategy.</em></h2>
+      <p class="rd-lead is-muted" data-reveal>Use one, or let them work together. Each is built around the same thing: your best work, put in front of the people who buy.</p>
+    </div>
+    <div class="rd-stack" data-stack>
+      {%- for s in services %}
+      <article class="rd-scard rd-scard--{{ loop.index }}" style="--i: {{ loop.index0 }}; background-image: url(/redesign/art/service-ground-{{ loop.index }}.webp)">
+        <div class="rd-scard-main">
+          <span class="rd-scard-num">0{{ loop.index }}</span>
+          <h3 class="rd-scard-title">{{ s.name }}.</h3>
+          <p class="rd-scard-tag">{{ s.tagline }}</p>
+          <p class="rd-scard-line">{{ s.desc }}</p>
+          <div class="rd-actions"><a href="{{ s.href }}" class="rd-btn">Explore {{ s.name }} <span class="rd-btn-arrow" aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="rd-scard-media" style="background-image: url(/redesign/art/service-frame-{{ loop.index }}.webp)"><img src="{{ s.img }}" alt="" loading="lazy" decoding="async"></div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- What's in each: the three solutions side by side, five parts each -->
+<section class="rd-section is-light" id="inside" data-theme="light" data-chapter="What's inside">
+  <div class="rd-wrap">
+    <div class="rd-head rd-head--split">
+      <h2 class="rd-h2" data-split>What's inside <em>each one.</em></h2>
+      <p class="rd-lead is-muted" data-reveal>Fifteen parts across three solutions. Pick what you need now and add the rest when you're ready.</p>
+    </div>
+    <div class="rd-sol-cols">
+      {%- for s in services %}
+      <div class="rd-sol-col" data-reveal style="--d: {{ loop.index0 * 0.08 }}s">
+        <span class="rd-scard-num">0{{ loop.index }}</span>
+        <h3 class="rd-sol-name">{{ s.name }}.</h3>
+        <ol class="rd-sol-list">
+          {%- for it in s.items %}
+          <li><b>{{ it.t }}</b><span>{{ it.d }}</span></li>
+          {%- endfor %}
+        </ol>
+        <a href="{{ s.href }}" class="rd-link">More on {{ s.name }} <span aria-hidden="true">→</span></a>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Working with us: four principles, whichever solution you pick, under one ribbon that runs edge to edge and becomes
+     each of them (a grainy still cut in four, drawn by utils/redesign-hero-art.mjs) -->
+<section class="rd-section" id="working" data-chapter="Working with us">
+  <div class="rd-wrap">
+    <div class="rd-head">
+      <span class="rd-kicker">Working with us</span>
+      <h2 class="rd-h2" data-split>How we work, <em>whatever you pick.</em></h2>
+    </div>
+  </div>
+  <ol class="rd-principles">
+    {%- for p in principles %}
+    <li>
+      <img src="/redesign/art/work-{{ loop.index }}.webp" alt="" width="1000" height="900" loading="lazy" decoding="async">
+      <div data-reveal style="--d: {{ loop.index0 * 0.08 }}s">
+        <span class="rd-principles-n">0{{ loop.index }}</span>
+        <h3>{{ p.t }}</h3>
+        <p>{{ p.d }}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="rd-section">
+  <div class="rd-wrap">
+    <div class="rd-duo">
+      <a href="/redesign/approach/" class="rd-dcard" style="background: var(--paper)" data-reveal>
+        <span class="rd-dcard-label">The AMP Growth System</span>
+        <span class="rd-dcard-title">Want all three, working as one?</span>
+        <span class="rd-arrow" aria-hidden="true">{{ arrowSvg | safe }}</span>
+      </a>
+      <a href="#contact" class="rd-dcard is-dark" data-reveal>
+        <span class="rd-dcard-label">Contact</span>
+        <span class="rd-dcard-title">Ready to talk strategy?</span>
+        <span class="rd-arrow" aria-hidden="true">{{ arrowSvg | safe }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+

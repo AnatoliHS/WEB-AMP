@@ -1,0 +1,103 @@
+---
+layout: redesign/layout.njk
+---
+{#- One template for the three service pages (brand identity, websites, SEO & ads). Each page is front matter only:
+    serviceName, art (which pictures: brand, web or seo), heading, lead, desc, showcase, pillarsIntro, pillars[], solutionsIntro, solutions[]. -#}
+{%- set allServices = [
+  { name: "Brand Identity", href: "/redesign/brand-identity/", tag: "Strategy meets design." },
+  { name: "Websites", href: "/redesign/websites/", tag: "Your hardest working salesperson." },
+  { name: "SEO & Paid Ads", href: "/redesign/services-seo/", tag: "Turn clicks into clients." }
+] -%}
+{%- set arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' -%}
+
+<!-- Hero: the title with its picture (a grainy still, drawn by utils/redesign-hero-art.mjs) -->
+<section class="rd-section rd-phero">
+  <div class="rd-wrap">
+    <div class="rd-svc-hero">
+    <img class="rd-svc-art" src="/redesign/art/hero-{{ art }}.webp" alt="" width="1100" height="1100" fetchpriority="high">
+    <nav class="rd-crumbs" aria-label="Breadcrumb"><a href="/redesign/solutions/">Solutions</a><span aria-hidden="true">→</span><span>{{ serviceName }}</span></nav>
+    <h1 class="rd-display" data-split>{{ heading | safe }}</h1>
+    </div>
+    <p class="rd-lead" data-reveal>{{ lead }}</p>
+    <div class="rd-actions" data-reveal style="--d: .1s">
+      <a href="#contact" class="rd-btn">Let's talk strategy <span class="rd-btn-arrow" aria-hidden="true">→</span></a>
+      <a href="#solutions" class="rd-link">Explore solutions <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="rd-grow" data-grow aria-hidden="true">
+  <div class="rd-grow-frame"><img src="{{ showcase }}" alt="" decoding="async"></div>
+</section>
+
+<!-- The approach: one statement that lights up as it's read -->
+<section class="rd-section">
+  <div class="rd-wrap">
+    <span class="rd-kicker">Our approach</span>
+    <p class="rd-statement" data-words>{{ desc }}</p>
+  </div>
+</section>
+
+<!-- Pillars: three staggered cards, each a grainy picture over its words -->
+<section class="rd-section">
+  <div class="rd-wrap">
+    <div class="rd-head rd-head--split" style="margin-bottom: 0">
+      <h2 class="rd-h2" data-split>Built for impact. <em>Engineered to scale.</em></h2>
+      <p class="rd-lead is-muted" data-reveal>{{ pillarsIntro }}</p>
+    </div>
+    <div class="rd-pillars">
+      {%- for p in pillars %}
+      <article class="rd-pillar" data-reveal>
+        <img src="/redesign/art/svc-{{ art }}-{{ loop.index }}.webp" alt="" width="1000" height="800" loading="lazy" decoding="async">
+        <div>
+          <span class="rd-pillar-n">0{{ loop.index }}</span>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.copy }}</p>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Solutions: the heading stays put; the solutions open on the right -->
+<section class="rd-section is-light" id="solutions" data-theme="light">
+  <div class="rd-wrap rd-faq">
+    <div class="rd-faq-intro">
+      <span class="rd-kicker">Capabilities</span>
+      <h2 class="rd-h2" data-split>Solutions we offer.</h2>
+      <p class="rd-lead is-muted">{{ solutionsIntro }}</p>
+      <a href="#contact" class="rd-link">Start a project <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="rd-faq-list">
+      {%- for s in solutions %}
+      <details class="rd-q"{% if loop.first %} open{% endif %} name="solutions">
+        <summary>
+          <span class="rd-q-text">{{ s.t }}</span>
+          <span class="rd-q-stat"><b>0{{ loop.index }}</b></span>
+          <span class="rd-q-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="rd-q-body"><p>{{ s.d }}</p></div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- The other two services (white) -->
+<section class="rd-section">
+  <div class="rd-wrap">
+    <div class="rd-head"><h2 class="rd-h2" data-split>More <em>services.</em></h2></div>
+    <div class="rd-duo">
+      {%- set others = [] %}{% for s in allServices %}{% if s.name != serviceName %}{% set others = (others.push(s), others) %}{% endif %}{% endfor %}
+      {%- for s in others %}
+      <a href="{{ s.href }}" class="rd-dcard{% if loop.last %} is-dark{% endif %}" style="background: {{ 'var(--ink-3)' if loop.last else 'var(--paper)' }}" data-reveal>
+        <span class="rd-dcard-label">{{ s.tag }}</span>
+        <span class="rd-dcard-title">{{ s.name }}.</span>
+        <span class="rd-arrow" aria-hidden="true">{{ arrowSvg | safe }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
