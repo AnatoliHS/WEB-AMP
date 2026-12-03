@@ -12,6 +12,8 @@ lead: Building a Municipal Brand Platform Designed to Attract Investment and
   Support Regional Growth
 hero_image: /images/economic-dev.avif
 hero_alt: Belleville Economic Development Brand Identity System
+card_image: /images/sales/wall/biq00223.webp
+card_alt: Close-up of dewy grass in low golden sunlight, trees blurred in the background
 theme:
   brand: "#DCD06C"
   brand_ink: "#0F3D48"

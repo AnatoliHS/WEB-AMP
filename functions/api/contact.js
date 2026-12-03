@@ -7,14 +7,14 @@
 //   CONTACT_TO_EMAIL      where messages go (comma-separate for several)
 //   CONTACT_FROM_EMAIL    sender; its domain must be verified in Resend
 
-const DEFAULT_TO = "hi@ampvisualmedia.com";
+export const DEFAULT_TO = "hi@ampvisualmedia.com";
 // forms.ampvisualmedia.com is the domain verified in Resend
-const DEFAULT_FROM = "AMP Website <website@forms.ampvisualmedia.com>";
+export const DEFAULT_FROM = "AMP Website <website@forms.ampvisualmedia.com>";
 
 // Same rule as the form: name@domain.tld, no spaces, one @, a dot in the domain, a 2+ letter ending
 const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
-const LIMITS = { name: 200, email: 254, message: 5000 };
+export const LIMITS = { name: 200, email: 254, message: 5000 };
 
 export async function onRequestPost({ request, env }) {
   const missing = ["TURNSTILE_SECRET_KEY", "RESEND_API_KEY"].filter(key => !env[key]);
@@ -90,29 +90,35 @@ function validate({ name, email, message }) {
   if (!name) fields.name = "Please enter your name.";
   else if (name.length > LIMITS.name) fields.name = "That name is too long.";
 
-  if (!email) fields.email = "Please enter your email.";
-  else if (
-    email.length > LIMITS.email ||
-    email.split("@")[0].length > 64 ||
-    !EMAIL_RE.test(email) ||
-    email.includes("..")
-  ) fields.email = "That email doesn't look right. Check for a typo (e.g. name@company.com).";
+  const emailError = validateEmail(email);
+  if (emailError) fields.email = emailError;
 
   if (message.length < 10) fields.message = "Tell us a little more (at least 10 characters).";
   else if (message.length > LIMITS.message) fields.message = `Please keep it under ${LIMITS.message} characters.`;
   return fields;
 }
 
-// Single-line text: trimmed, no line breaks (keeps names out of email headers' way)
-const clean = value => String(value || "").replace(/[\r\n]+/g, " ").trim();
+export function validateEmail(email) {
+  if (!email) return "Please enter your email.";
+  if (
+    email.length > LIMITS.email ||
+    email.split("@")[0].length > 64 ||
+    !EMAIL_RE.test(email) ||
+    email.includes("..")
+  ) return "That email doesn't look right. Check for a typo (e.g. name@company.com).";
+  return "";
+}
 
-const escapeHtml = value => value
+// Single-line text: trimmed, no line breaks (keeps names out of email headers' way)
+export const clean = value => String(value || "").replace(/[\r\n]+/g, " ").trim();
+
+export const escapeHtml = value => value
   .replace(/&/g, "&amp;")
   .replace(/</g, "&lt;")
   .replace(/>/g, "&gt;")
   .replace(/"/g, "&quot;");
 
-const json = (status, body) => new Response(JSON.stringify(body), {
+export const json = (status, body) => new Response(JSON.stringify(body), {
   status,
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
 });
