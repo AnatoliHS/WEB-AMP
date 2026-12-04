@@ -1,0 +1,36 @@
+---
+title: "Contact | AMP Visual Media"
+description: "Talk to AMP Visual Media: send a message, book a call, email or drop by."
+contactPage: true
+# What happens after you write (facts from the form and the homepage FAQ)
+next:
+  - { t: "We reply.", d: "Within one business day." }
+  - { t: "We talk.", d: "You tell us where you're stuck and what you want more of." }
+  - { t: "We diagnose.", d: "If it's a fit, we start with an AMP Deck™ session ($750, credited toward your package when you move forward within 60 days)." }
+---
+{#- Contact: where the nav's "Let's talk" goes. The title and its animation, then the form with
+    what happens next beside it. The footer leaves its own form out here (contactPage). -#}
+<section class="rd-section rd-phero rd-ct-hero">
+  <div class="rd-wrap">
+    <div class="rd-ct-top">
+      {#- Two voices: the amber one (you) speaks, the red one (us) answers (grainy still, drawn by utils/redesign-hero-art.mjs) -#}
+      <img class="rd-voices" src="/rd/art/voices.webp" alt="" width="1000" height="1000" fetchpriority="high">
+      <span class="rd-kicker">Contact</span>
+      <h1 class="rd-mega" data-split>Let's <em>talk.</em></h1>
+      <p class="rd-lead is-muted" data-reveal>Tell us about the job you're proudest of. We'll tell you what it could do for you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rd-section rd-ct-sec" id="contact" aria-label="Send a message" data-chapter="Send a message">
+  <div class="rd-wrap rd-ct-grid">
+    <div class="rd-ct-intro">
+      <ol class="rd-ct-next">
+        {%- for n in next %}
+        <li data-reveal style="--d: {{ loop.index0 * 0.08 }}s"><b>{{ n.t }}</b><p>{{ n.d }}</p></li>
+        {%- endfor %}
+      </ol>
+    </div>
+    {% include "site/parts/form.njk" %}
+  </div>
+</section>

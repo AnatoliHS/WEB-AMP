@@ -1,0 +1,27 @@
+{#- What you get: six grainy posters, one per piece, with one band of stripes running through them all (drawn by
+    utils/redesign-hero-art.mjs). Phones swipe through them. Reads the pieces in src/_data/amp.json; the art is matched
+    by order. -#}
+{%- set posterArt = ["case-study", "hero-video", "cut-downs", "photo-library", "landing-page", "paid-funnel"] -%}
+<section class="rd-section rd-posters-sec" id="included" data-chapter="What you get">
+  <div class="rd-wrap">
+    <div class="rd-head rd-head--split">
+      <div>
+        <span class="rd-kicker">What you get</span>
+        <h2 class="rd-h2" data-split>Six pieces. <em>One engine.</em></h2>
+      </div>
+      <div class="rd-head-side" data-reveal>
+        <p class="rd-lead is-muted">Each works on its own. Together they turn one project into a steady flow of new leads.</p>
+        <a href="/approach/" class="rd-link">See our approach <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <ol class="rd-posters">
+      {%- for p in amp.pieces %}
+      <li class="rd-poster" data-reveal style="--d: {{ (loop.index0 % 3) * 0.1 }}s">
+        <div class="rd-poster-art"><img src="/rd/art/poster-{{ posterArt[loop.index0] }}.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></div>
+        <h3 class="rd-poster-title">{{ p.name }}</h3>
+        <p class="rd-poster-line">{{ p.desc }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

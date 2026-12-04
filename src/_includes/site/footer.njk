@@ -1,0 +1,76 @@
+{#- The footer: the last section of every page, on the page's one ground (it turns the page black as it arrives).
+    It is also the contact section: every #contact link lands on its form, with the site links underneath. Pages with
+    noContact (privacy, 404) get a plain "Book a call" headline in place of the form. The contact page (contactPage)
+    has the form in its own section, so its footer is the site links only. -#}
+<footer class="rd-footer"{% if not noContact and not contactPage %} id="contact" data-chapter="Contact"{% endif %}>
+  <div class="rd-wrap">
+    {%- if noContact %}
+    <div class="rd-footer-big">
+      <p class="rd-display">Got a project worth <em>telling?</em></p>
+      <a href="https://calendar.app.google/vc5qz2BpLdG4BEgq9" target="_blank" rel="noopener noreferrer" class="rd-btn">Book a call <span class="rd-btn-arrow" aria-hidden="true">↗</span></a>
+    </div>
+    {%- elif not contactPage %}
+    <div class="rd-contact-grid rd-footer-contact">
+      <div class="rd-contact-intro">
+        <span class="rd-kicker">Contact</span>
+        <h2 class="rd-display" data-split>{{ contactTitle | default("Let's put your best work <em>to work.</em>") | safe }}</h2>
+        <p class="rd-lead is-muted">Tell us where you're stuck. We'll reply within one business day.</p>
+        <a href="https://calendar.app.google/vc5qz2BpLdG4BEgq9" target="_blank" rel="noopener noreferrer" class="rd-link">Or book a call <span aria-hidden="true">↗</span></a>
+      </div>
+
+      {% include "site/parts/form.njk" %}
+    </div>
+    {%- endif %}
+  </div>
+
+  {#- The sunset that closes every page (grainy stills, drawn by utils/redesign-hero-art.mjs). It sits at the very
+      bottom; the closing line and every site link stand on its horizon, to the left of the sun. -#}
+  <div class="rd-footer-scene">
+    <img src="/rd/art/footer-sun.webp" alt="" width="1600" height="1120" loading="lazy" decoding="async">
+    <div class="rd-wrap rd-footer-body">
+      <p class="rd-footer-line" data-split>The job's done. <em>The story keeps selling.</em></p>
+      <div class="rd-footer-grid">
+        <nav class="rd-footer-nav" aria-label="Footer">
+          <a href="/work/">Work</a>
+          <a href="/solutions/">Solutions</a>
+          <a href="/approach/">Approach</a>
+          <a href="/2027-marketing-report/">Study</a>
+          <a href="/#about">About</a>
+        </nav>
+        <div class="rd-footer-col">
+          <b>Solutions</b>
+          <a href="/brand-identity/">Brand identity</a>
+          <a href="/websites/">Websites</a>
+          <a href="/services-seo/">SEO &amp; paid ads</a>
+        </div>
+        <div class="rd-footer-col">
+          <b>Visit</b>
+          <address>
+            1325 Highway 2, Unit 4<br>
+            Belleville, Ontario K8P 4T3<br>
+            <a href="tel:+13438892770">(343) 889-2770</a><br>
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          </address>
+        </div>
+        <div class="rd-footer-col">
+          <b>Follow</b>
+          <a href="https://www.instagram.com/ampvisualmedia/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.linkedin.com/company/amptheagency" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.facebook.com/AMPVisualMedia" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="https://www.youtube.com/@ampvisualmedia" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
+      </div>
+
+      <div class="rd-footer-bottom">
+        <span>© {% year %} AMP Visual Media</span>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="https://www.bbb.org" target="_blank" rel="noopener noreferrer" class="rd-footer-bbb" aria-label="BBB Accredited Business">
+          <img src="/images/bbb-seal.png" alt="BBB Accredited Business" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+{%- if not noContact %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{%- endif %}

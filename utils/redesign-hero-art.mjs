@@ -1,4 +1,4 @@
-// Draws the redesign's grainy images (the heroes, the six posters, the four card faces, the footer, the Solutions ribbon and the Approach panels) into src/assets/redesign/art/.
+// Draws the redesign's grainy images (the heroes, the six posters, the four card faces, the footer, the Solutions ribbon and the Approach panels) into src/assets/rd/art/.
 // Needs sharp:  npm i --no-save sharp && node utils/redesign-hero-art.mjs
 // (or point SHARP at an installed copy: SHARP=/path/to/node_modules/sharp/lib/index.js)
 import { unlink, writeFile } from 'node:fs/promises';
@@ -6,7 +6,7 @@ const sharp = (await import(process.env.SHARP || 'sharp')).default;
 
 sharp.cache(false); // files are written and read again in one run
 
-const OUT = 'src/assets/redesign/art/';
+const OUT = 'src/assets/rd/art/';
 const RED = '#af2014', ORANGE = '#cb6602', AMBER = '#ed9c00', SAND = '#ead7a6';
 
 // The grain: one cell is CELL image pixels. Each speck is a dash 1 to 3 cells wide, cream or black, at varying strength.
@@ -116,8 +116,9 @@ let y = 2.2;
 });
 await bake('sunrise', svg('-48 -48 96 74', sun, 1480 / 1920), 1000, 66, 771);
 
-// Home: the logo, and the radio waves around it (the box is 2.2 logo widths across; the logo's radius is 1)
-await bake('logo', 'src/assets/images/amp-logo.png', 900, 44);
+// Home: the logo, and the radio waves around it (the box is 2.2 logo widths across; the logo's radius is 1).
+// The logo stays clean (no grain); only the waves are grainy.
+await sharp('src/assets/images/amp-logo.png').resize(900, 900).webp({ lossless: true }).toFile(OUT + 'logo.webp');
 const rings = [[AMBER, 1.2, .085, 1], [ORANGE, 1.46, .07, .85], [RED, 1.72, .055, .7], [SAND, 1.98, .035, .3]].map(([s, r, w, o]) =>
   `<circle cx="0" cy="0" r="${r}" fill="none" stroke="${s}" stroke-width="${w}" stroke-opacity="${o}"/>`).join('');
 await bake('waves', svg('-2.2 -2.2 4.4 4.4', rings), 1980, 55);
@@ -317,16 +318,49 @@ const hand = Array.from({ length: 14 }, (_, i) => {
     <clipPath id="${id}s"><rect x="0" y="0" width="380" height="372"/></clipPath><g clip-path="url(#${id}s)">${discs(190, sunY, [[128, i === 2 ? DEEP : RED], [100, i === 3 ? SAND : ORANGE], [70, i === 4 ? SAND : AMBER], [40, CREAM_HEX]])}</g>
     <rect x="0" y="372" width="380" height="160" fill="${BLACK}"/>${BAND4.map((b, j) => `<rect x="0" y="${372 + j * 24}" width="380" height="24.5" fill="${b}"/>`).join('')}</g></g>`;
 }).join('');
-// Mind Fusion: two sets of rings meeting, and a sun where they cross
-const fused = [[400, RED], [800, '#d97a1c']].map(([cx, c]) => `<g style="mix-blend-mode: multiply">${Array.from({ length: 9 }, (_, i) => ring(cx, 600, 90 + i * 74, 37, c)).join('')}</g>`).join('') +
-  discs(600, 600, [[150, BLACK], [134, RED], [104, ORANGE], [72, AMBER], [40, CREAM_HEX]]);
+// The Blueprint: the sun half made. On the left the rings and the horizon are filled in; on the right they are still
+// construction lines, and a drafting compass is drawing the outer ring.
+const PC = [560, 760], PRINGS = [[500, BLACK], [420, DEEP], [340, RED], [260, ORANGE], [180, AMBER], [100, CREAM_HEX]];
+const pBands = [RED, ORANGE, AMBER, BLACK].map((c, i) => [1000 + i * 52, c]);
+const made = `<clipPath id="pmade"><rect x="-10" y="-10" width="${PC[0] + 10}" height="1220"/></clipPath><g clip-path="url(#pmade)">
+  ${discs(PC[0], PC[1], PRINGS)}${pBands.map(([y, c]) => `<rect x="-10" y="${y}" width="${PC[0] + 10}" height="${c === BLACK ? 60 : 52.5}" fill="${c}"/>`).join('')}</g>`;
+const drawn = `<clipPath id="pdrawn"><rect x="${PC[0]}" y="-10" width="700" height="1010"/></clipPath><g clip-path="url(#pdrawn)">
+  ${PRINGS.map(([r]) => ring(PC[0], PC[1], r, 12, BLACK)).join('')}</g>
+  ${pBands.map(([y]) => `<path d="M${PC[0]} ${y}H1210" stroke="${BLACK}" stroke-width="12"/>`).join('')}
+  <path d="M${PC[0]} 1000H1210" stroke="${BLACK}" stroke-width="12"/>` +
+  // protractor ticks round the outer ring, and dashed centre lines
+  Array.from({ length: 5 }, (_, i) => {
+    const a = 95 + i * 5, long = i % 3 === 0, [x1, y1] = on(512, a, ...PC), [x2, y2] = on(long ? 580 : 548, a, ...PC);
+    return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${BLACK}" stroke-width="${long ? 12 : 8}"/>`;
+  }).join('') +
+  `<path d="M${PC[0]} 160V1000M${PC[0]} ${PC[1]}H1210" stroke="${BLACK}" stroke-width="7" stroke-dasharray="34 22"/>`;
+// The stretch of the outer ring the pencil has just drawn, heavier and red
+const traced = (() => { const [x1, y1] = on(500, 0, ...PC), [x2, y2] = on(500, 80, ...PC);
+  return `<path d="M${x1} ${y1}A500 500 0 0 1 ${x2} ${y2}" fill="none" stroke="${RED}" stroke-width="22" stroke-linecap="round"/>`; })();
+// The compass: two equal legs from a hinge, the needle in the centre, the pencil on the outer ring
+const PP = on(500, 80, ...PC), PH = (() => { // the hinge sits where both legs are 640 long
+  const mx = (PC[0] + PP[0]) / 2, my = (PC[1] + PP[1]) / 2, t = Math.sqrt(640 ** 2 - 250 ** 2);
+  return [mx - (PC[1] - PP[1]) / 500 * t, my - (PP[0] - PC[0]) / 500 * t];
+})();
+// Each leg stops short of its point; the point is a tapered tip along the leg (a steel needle, a red pencil lead)
+const leg = ([x, y], tipFill, tipLen) => {
+  const L = Math.hypot(x - PH[0], y - PH[1]), ux = (x - PH[0]) / L, uy = (y - PH[1]) / L, [ex, ey] = [x - ux * tipLen, y - uy * tipLen];
+  const w = 20; // half the tip's width where it meets the leg
+  return `<path d="M${PH[0]} ${PH[1]}L${ex} ${ey}" stroke="${BLACK}" stroke-width="62" stroke-linecap="round"/>
+  <path d="M${ex + uy * w} ${ey - ux * w}L${x} ${y}L${ex - uy * w} ${ey + ux * w}Z" fill="${tipFill}" stroke="${BLACK}" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M${PH[0]} ${PH[1]}L${ex} ${ey}" stroke="${CREAM_HEX}" stroke-width="34" stroke-linecap="round"/>`;
+};
+const compass = leg(PC, BLACK, 70) + leg(PP, RED, 80) +
+  `<rect x="${PH[0] - 22}" y="${PH[1] - 150}" width="44" height="120" rx="22" fill="${CREAM_HEX}" stroke="${BLACK}" stroke-width="14"/>` +
+  discs(PH[0], PH[1], [[64, BLACK], [46, RED], [26, CREAM_HEX]]);
+const blueprint = made + drawn + traced + compass;
 // The Growth System: the bands come in together and turn as one round the sun
 const system = [DEEP, RED, ORANGE, AMBER, SAND].map((c, i) => {
   const r = 655 - i * 88;
   return `<path d="M-10 ${810 - r}H800A${r} ${r} 0 0 1 ${800 + r} 810V1210" fill="none" stroke="${c}" stroke-width="88.6"/>`;
 }).join('') + [[214, 8, .9], [186, 5, .5]].map(([r, w, o]) => ring(800, 810, r, w, SAND, `stroke-opacity="${o}"`)).join('') +
   discs(800, 810, [[160, RED], [126, ORANGE], [88, AMBER], [48, CREAM_HEX]]);
-for (const [i, [name, ground, art]] of [['deck', RED, hand], ['fusion', SAND, fused], ['system', BLACK, system]].entries())
+for (const [i, [name, ground, art]] of [['deck', RED, hand], ['plan', SAND, blueprint], ['system', BLACK, system]].entries())
   await bake('part-' + name, svg('0 0 1200 1200', `<rect x="-5" y="-5" width="1210" height="1210" fill="${ground}"/>${art}`), 1200, 700 + i);
 
 // Approach, the six stages: an eclipse clearing, from a sliver to the full sun
@@ -336,10 +370,16 @@ for (let i = 0; i < 6; i++) {
     `<clipPath id="${id}"><circle cx="200" cy="200" r="178"/></clipPath><g clip-path="url(#${id})">${discs(200, 200, [[178, RED], [140, ORANGE], [100, AMBER], [58, CREAM_HEX]])}${discs(200 - shift, 200, [[178, '#3a1b17']])}</g>` + ring(200, 200, 176, 4, DEEP)), 500, 710 + i);
 }
 
-// Approach, who sees what: a target, from everyone (outside) to the ones who are ready (the middle)
-await bake('target', svg('0 0 1000 1000', ring(500, 500, 488, 5, RED, 'stroke-opacity=".6"') +
-  discs(500, 500, [[468, SAND], [318, NIGHT], [308, AMBER], [168, NIGHT], [158, RED], [112, ORANGE], [66, CREAM_HEX]]) +
-  [[430, 14, ORANGE], [392, 10, RED], [354, 6, DEEP], [270, 14, RED], [232, 10, DEEP], [198, 6, BLACK]].map(([r, w, c]) => ring(500, 500, r, w, c)).join('')), 1200, 720);
+// Approach, who sees what: one disc, cut three ways and pulled apart. The slices match the list's dots: a big sand
+// slice (strangers), an amber one (the curious) and a small red one (the ready), pulled out furthest. A faint ring
+// keeps the shape of the whole they were cut from. Angles run clockwise from the top.
+const slice = (from, to, r, pull, color) => {
+  const mid = (from + to) / 2 * Math.PI / 180, cx = 500 + pull * Math.sin(mid), cy = 500 - pull * Math.cos(mid);
+  const at = deg => [cx + r * Math.sin(deg * Math.PI / 180), cy - r * Math.cos(deg * Math.PI / 180)].map(v => v.toFixed(1)).join(' ');
+  return `<path d="M${cx.toFixed(1)} ${cy.toFixed(1)}L${at(from)}A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${at(to)}Z" fill="${color}" stroke="${color}" stroke-width="14" stroke-linejoin="round"/>`;
+};
+await bake('target', svg('0 0 1000 1000', ring(500, 500, 470, 4, SAND, 'stroke-opacity=".35"') +
+  slice(196, 412, 392, 10, SAND) + slice(80, 196, 392, 22, AMBER) + slice(52, 80, 392, 52, RED)), 1200, 720);
 
 // Solutions, the three service cards: a ground that repeats (its grain is thinner, as words sit on it) and the rings round
 // the photo, in three shapes: a disc, an arch, and a disc with rays. rd.css sets each photo to match.
@@ -439,7 +479,7 @@ const sheets = [
 for (const [i, [ground, art]] of sheets.entries()) await bake('sheet-' + (i + 1), svg('0 0 1000 1000', `<rect x="-5" y="-5" width="1010" height="1010" fill="${ground}"/>${art}`), 1000, 930 + i);
 
 // Study (the 2027 market report page). Hero: a rising sun with columns climbing through it, in the circle of the logo.
-const climb = [[150, 150, RED], [290, 240, ORANGE], [430, 340, AMBER], [570, 450, SAND], [710, 570, CREAM_HEX]].map(([x, h, c]) =>
+const columns = [[150, 150, RED], [290, 240, ORANGE], [430, 340, AMBER], [570, 450, SAND], [710, 570, CREAM_HEX]].map(([x, h, c]) =>
   `<rect x="${x}" y="${800 - h}" width="104" height="${h + 10}" fill="${BLACK}"/><rect x="${x + 14}" y="${814 - h}" width="76" height="${h}" fill="${c}"/>`).join('');
 await bake('study-hero', svg('0 0 1000 1000', `<clipPath id="rim"><circle cx="500" cy="500" r="498"/></clipPath><g clip-path="url(#rim)"><rect width="1000" height="1000" fill="${DEEP}"/>` +
   discs(500, 800, [[640, RED], [520, ORANGE], [400, AMBER], [280, SAND]]) + climb +

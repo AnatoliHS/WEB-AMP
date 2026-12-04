@@ -1,579 +1,90 @@
 ---
-layout: landing.njk
 title: "AMP Visual Media | Turn Your Best Work Into Your Best Salesperson"
 description: "AMP turns one real client project into a case study film, a content library, a landing page and a paid funnel that keeps bringing in new leads."
-hideFooterCta: true
-# How It Works: the four steps as flip cards (built like /dental's "The process", with general wording for any business).
-# Each is a card in the main site's colours (color = face, fg = text on it; accent/afg = the same
-# for its dark back, lighter where the face colour would vanish on near-black), and on its back,
-# at the end of the long scroll, the checklist of what the step covers (items).
-steps:
-  - name: "Discovery"
-    verb: "Find the gap"
-    color: "#DFD4A7"
-    fg: "#140F11"
-    accent: "#DFD4A7"
-    afg: "#140F11"
-    line: "We map how customers find you and where they slip away."
-    items: ["AMP Deck™ session", "Customer journey audit", "Competitor scan", "Project selection", "Story plan", "Shoot plan"]
-  - name: "Media Day"
-    verb: "Film the work"
-    color: "#DE9E3B"
-    fg: "#140F11"
-    accent: "#DE9E3B"
-    afg: "#140F11"
-    line: "One focused shoot of your team, your work and your customer."
-    items: ["Case study film", "Customer interview", "Team portraits", "The work in action", "Ad footage", "Behind the scenes"]
-  - name: "Website"
-    verb: "Build the page"
-    color: "#A83C27"
-    fg: "#F5F2EB"
-    accent: "#D2553A"
-    afg: "#F5F2EB"
-    line: "A landing page built around your film, made to convert."
-    items: ["Landing page", "Services", "Proof & results", "Lead form", "Click to call", "Speed & search"]
-  - name: "Ads"
-    verb: "Bring in leads"
-    color: "#0B1E1C"
-    fg: "#F5F2EB"
-    accent: "#6FB3A5"
-    afg: "#0B1E1C"
-    line: "Targeted campaigns that turn the right people into leads."
-    items: ["Paid campaigns", "Reels & cut-downs", "Retargeting", "Lead tracking", "Monthly reporting", "Refinement"]
-# The open-card view: what each card says when it's opened (click a card in the long scroll).
-# img = the picture on the left (photo, film and site views); none of them appear elsewhere on this page.
-details:
-  - what: "Every engagement starts here. An AMP Deck™ session finds where your pipeline is leaking before anything is built. Then we pick the project worth telling and plan the story and the shoot."
-    out: "A roadmap and a shoot plan"
-    chips: ["$750, credited back", "Dates set at kickoff"]
-    visual: "photo"
-    img: "/images/deck.avif"
-    includes:
-      - "A working session that finds where your pipeline is leaking. $750, credited back if you go ahead within 60 days."
-      - "How customers find you today, from first search to first call, and where they drop off."
-      - "What your competitors show online, so your story stands apart from theirs."
-      - "The standout project worth telling, and the customer who's happy to talk about it."
-      - "What the film says and who says it: you, your team and your customer, in their own words."
-      - "Who, where and when for Media Day, planned around your schedule."
-  - what: "Our sister company Mind Fusion captures everything in one focused shoot, planned around your schedule. One media day makes a library: the same footage is cut for every stage of the funnel."
-    out: "A raw content library"
-    chips: ["One focused shoot", "Planned around your work"]
-    visual: "film"
-    img: "/images/uploads/rose-scale-uniform-logo.jpg"
-    includes:
-      - "The hero film: the project, the problem you solved and why it mattered. It leads your page."
-      - "Your customer on camera, telling the story in their own words."
-      - "Clean portraits of your people, for the page, your Google profile and socials."
-      - "Your team, tools and process in action, so a buyer sees exactly how you work."
-      - "Extra shots planned for the ads, so every cut-down has what it needs."
-      - "Candid moments from the day, for posts that feel real."
-  - what: "We cut the footage for each stage and build one page with one job: turn a stranger into a lead. No menu, no side roads. It answers their questions in order, then asks them to get in touch."
-    out: "Final edits and a live page"
-    chips: ["One page, one action", "2.5s mobile target"]
-    visual: "site"
-    img: "/images/bee-strong-web.avif"
-    cutsTitle: "The cuts, by stage"
-    cuts:
-      - { t: "Hook cut-downs", d: "15–30s · vertical & square" }
-      - { t: "Story cuts", d: "45–90s" }
-      - { t: "Process explainer", d: "About 60s" }
-      - { t: "Offer video", d: "About 30s, with the ask" }
-    includes:
-      - "One page built for someone who has never heard of you: who you are, what you did, how to reach you."
-      - "What you offer, in plain language, each with one clear next step."
-      - "The case study and its results up front, so the proof does the selling."
-      - "A simple form that captures leads at 10 pm, not just during office hours."
-      - "A call button always in reach on a phone, where 60%+ of visitors arrive."
-      - "Built to load in about 2.5 seconds on mobile, with search basics done from day one."
-  - what: "Ads and posts bring people in, and every one points to your page. Each audience gets its own cut, from a short hook for strangers to the offer for people ready to buy. We track every lead and refine what's working."
-    out: "A running funnel and reporting"
-    chips: ["Ad spend set by you", "Dates set at kickoff"]
-    visual: "feed"
-    stagesTitle: "Every audience, its own cut"
-    stages:
-      - { t: "Seen", d: "Cold · never heard of you · stop the scroll" }
-      - { t: "Trusted", d: "Warm · seen you, not yet sure · show the proof" }
-      - { t: "Converted", d: "Ready · visited, not yet in touch · ask for the call" }
-    includes:
-      - "Google search and Meta ads aimed at the people who buy what you sell."
-      - "Short vertical and square edits that stop the scroll and earn the click."
-      - "Longer story cuts for people who watched, so you feel familiar before they call."
-      - "Every new lead traced back to the ad that brought it in."
-      - "A clear dashboard, so you always see where the money goes and what it brought."
-      - "Ongoing tests and tweaks, so results improve over time."
-# The Ads view's illustration: leads arriving, each tagged with the ad that brought it in
-requests:
-  - { what: "Quote request", when: "Tue 9:00", source: "Instagram reel" }
-  - { what: "Discovery call booked", when: "Wed 4:30", source: "Google search" }
-  - { what: "Callback requested", when: "Today", source: "Retargeting", urgent: true }
-  - { what: "Project inquiry", when: "Thu 3:15", source: "Case study film" }
-# Pieces shown in What You Get (word = the big lettering on the screen)
-pieces:
-  - name: "The Case Study"
-    desc: "We find the project worth telling, interview you and your customer, and shape the story of what you did and why it mattered."
-    word: "The story"
-    img: "/images/sales/case-study-interview-on-camera.jpg"
-  - name: "Hero Video"
-    desc: "The main case study film. Featured on your landing page and built to make a stranger trust you."
-    word: "Hero film"
-    img: "/images/uploads/davidson-smart-home-kitchen-tablet-control.jpg"
-  - name: "Cut-Downs & Ads"
-    desc: "Short edits of the hero video in vertical and horizontal formats, cut to run as paid ads."
-    word: "Cut it down"
-    img: "/images/uploads/davidson-smart-home-infinity-pool.jpg"
-  - name: "Photo Library"
-    desc: "Stills from the shoot plus high-res frame grabs, ready for your website, socials and print."
-    word: "Every frame"
-    img: "/images/uploads/davidson-smart-home-consultation.jpg"
-  - name: "The Landing Page"
-    desc: "A focused sales page built around the case study. Visitors see what you can do, then get a clear path to get in touch."
-    word: "One page"
-    img: "/images/uploads/davidson-network-switch-close-up.jpg"
-  - name: "The Paid Funnel"
-    desc: "Top, middle and bottom of funnel campaigns that build awareness, nurture interest and drive conversions."
-    word: "Leads in"
-    img: "/images/uploads/davidson-smart-business-cider-taproom.jpg"
-# Questions: shown in the FAQ section and sent to search engines as FAQ schema (schema: false keeps one out of the schema)
-faqs:
-  - q: "What does it cost?"
-    stat: "$20K"
-    statLabel: "Starting price, + HST"
-    a: "The full system starts at $20,000. One engagement covers the story and strategy, media production, the landing page, the ads themselves and the funnel launch. Ad spend is separate. Pricing is exclusive of HST."
-  - q: "Is ad spend included?"
-    stat: "Extra"
-    statLabel: "Ad spend, set to your goals"
-    a: "No. We make and run the ads, but the budget you pay the ad platforms to show them is separate. It's set to your goals, so you stay in control."
-  - q: "How do we start?"
-    stat: "$750"
-    statLabel: "AMP Deck™, credited back"
-    a: "Every engagement starts with an AMP Deck™ session ($750), so we diagnose where your pipeline is leaking before we build anything. The fee is credited toward your package when you move forward within 60 days."
-    schema: false
-  - q: "How long does it take?"
-    stat: "4"
-    statLabel: "Phases, dates set at kickoff"
-    a: "Four phases: Discovery, Media Day, Edit & Build, then Launch & Optimize. Each phase has a clear owner and deliverable, and exact dates are set together at kickoff."
-  - q: "What do we need to bring?"
-    stat: "1"
-    statLabel: "Project + a happy customer"
-    a: "A standout project and a customer who is happy to talk about it. We plan the story, the shoot and everything after it."
-  - q: "Who does the filming?"
-    stat: "1"
-    statLabel: "Focused shoot by Mind Fusion"
-    a: "Our sister company Mind Fusion captures the media in one focused shoot. AMP turns it into proof and gets your message in front of the people who buy."
-# Navbar links stay on this page
-nav:
-  left: { label: "Services", href: "/services/", icon: "services" }
-  right: { label: "Book a Call", href: "#cta" }
 ---
-{#- Sales page: one page, one action. Sections follow AMP's "The Sales Page" guide:
-    hero, problem, what you get, how it works, proof, who it's for, questions, next step. -#}
-{%- set booking = "https://calendar.app.google/vc5qz2BpLdG4BEgq9" -%}
-{%- set arrow = '<svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor" class="hero-btn-arrow" aria-hidden="true"><path d="M 0 6 L 0 8 L 12 8 L 12 10 L 14 10 L 14 8 L 16 8 L 16 6 L 14 6 L 14 4 L 12 4 L 12 6 Z M 10 2 L 12 2 L 12 4 L 10 4 Z M 10 2 L 8 2 L 8 0 L 10 0 Z M 10 12 L 12 12 L 12 10 L 10 10 Z M 10 12 L 8 12 L 8 14 L 10 14 Z"/></svg>' -%}
+{#- The homepage. Black ground; the problem is the one white section. Like the reference site, the
+    homepage previews each main page and links through to it: the work (full list and the proof on /work/),
+    what you get and how it works (how AMP itself works is /approach/). Sections: hero, problem, work, what you get,
+    how it works, who it's for, why AMP, questions, scorecard, then the footer with the contact form. -#}
 
-<!-- 1. Hero: what we do, who it's for, the one action -->
-<section class="sales-hero" id="hero">
-  {#- The portfolio as a wall laid back in perspective, its strips drifting up and down.
-      Each strip holds the same set of images twice, so moving it up by half loops without a seam.
-      One list per strip (11, 11, 10, 10, 10 images), so no image shows in more than one strip.
-      Wall images are 4:5 WebP tiles (480x600) in sales/wall, cut from the original photos (not kept in the repo).
-      The wall stays hidden until its images are decoded, then fades in as one piece (script below). -#}
-  {%- set wall = [
-    [
-      "1fachfoq", "dsc00253", "biq00014", "dss00124", "563xf_va", "dsc00320",
-      "biq00217", "dss00240", "7pipsjca", "dsc00408", "biq00223"
-    ],
-    [
-      "dss00578", "9t7kyaia", "dsc00449", "biq00689", "sequence-01.00_02_10_10.still003", "d5kljqya",
-      "dsc00466", "biq00704", "sequence-01.00_04_48_01.still007", "dss00022", "dsc00551"
-    ],
-    [
-      "biq00775", "sequence-01.00_21_49_07.still022", "dsc00584", "biq00894", "sequence-01.00_23_22_03.still016",
-      "dss00109", "dsc00587", "biq00937", "dss00129", "dsc00763"
-    ],
-    [
-      "biq01068", "k-nytkua", "dsc00774", "biq01159", "levxx6la", "dsc00818",
-      "biq01177", "lqd-b4ta", "_.00_02_35_23.still008", "x7xy3guw"
-    ],
-    [
-      "_.00_04_31_11.still009", "_a-9nymq", "_.00_07_54_20.still013", "bhdguvww", "_.00_08_58_12.still016", "glxhj3qw",
-      "_.00_20_38_08.still001", "iwll6-aq", "qacluzoq", "xxkb-g-q"
-    ]
-  ] %}
-  <div class="sales-hero-wall" aria-hidden="true" data-hero-wall>
-    <div class="sales-hero-wall-plane">
-      {%- for strip in wall %}
-      <div class="sales-hero-strip">
-        {%- for copy in range(0, 2) %}{%- for name in strip %}
-        <figure><img src="/images/sales/wall/{{ name }}.webp" alt="" decoding="sync" fetchpriority="high"></figure>
-        {%- endfor %}{%- endfor %}
-      </div>
-      {%- endfor %}
-    </div>
-  </div>
-  <div class="container sales-hero-grid">
-    <div class="sales-hero-copy">
-      <div class="sales-eyebrow sales-hero-eyebrow"><span>AMP GROWTH SYSTEM</span></div>
-      <h1 class="sales-hero-title">Turn your best work into your best <span class="sales-mark">salesperson.</span></h1>
-      <p class="sales-hero-lead">
-        One great project, told well, can sell for years. We turn a single client win into a case study film,
-        a content library, a landing page and a paid funnel that keeps bringing in new leads.
-      </p>
-      <p class="sales-hero-for">For established service businesses, trades, manufacturers and B2B companies ready to grow beyond referrals.</p>
-      <div class="sales-actions">
-        <a href="#scorecard" class="hero-btn-primary">
-          <span>Take the quiz</span>
-          {{ arrow | safe }}
-        </a>
-        <a href="#proof" class="sales-text-link">See it in action ↓</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<script>
-  // Hero wall: fade it in once, as a whole, when its images are ready (or after 2.5s at most),
-  // instead of letting each photo and strip pop in as it arrives. Only an image still loading at that point fades in by itself.
-  (() => {
-    const wall = document.querySelector('[data-hero-wall]');
-    if (!wall) return;
-    const imgs = [...wall.querySelectorAll('img')];
-    const ready = Promise.all(imgs.map(img => (img.decode ? img.decode() : Promise.resolve()).catch(() => {})));
-    const timeout = new Promise(r => setTimeout(r, 2500));
-    Promise.race([ready, timeout]).then(() => requestAnimationFrame(() => {
-      imgs.filter(img => !img.complete).forEach(img => {
-        img.classList.add('is-late');
-        img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
-      });
-      wall.classList.add('is-ready');
-    }));
-  })();
-</script>
-<noscript><style>.sales-hero-wall { opacity: 1; }</style></noscript>
-
-<!-- 2. The problem: the best project stuck in a camera roll -->
-<section class="sales-section is-cream sales-problem" id="problem">
-  <div class="container">
-    <div class="sales-problem-grid">
-      <div>
-        <div class="sales-eyebrow"><span>THE PROBLEM</span></div>
-        <h2 class="sales-title">Your best sales asset is sitting in a few <span class="sales-mark is-ink">phone photos.</span></h2>
-        <p class="sales-intro">
-          The project that changed a customer's day. The job that proves you are the right call. It lives in a few
-          phone photos and a happy text message, and nobody else ever sees it.
-        </p>
-        <p class="sales-kicker">Built once. Deployed everywhere. Still working long after the cameras pack up.</p>
-      </div>
-      <!-- An iPhone open on the camera roll, with the customer's thank-you text arriving as a notification -->
-      <div class="sales-phone" aria-hidden="true">
-        <div class="sales-phone-screen">
-          <div class="sales-phone-status">
-            <span>9:41</span>
-            <span class="sales-phone-icons">
-              <svg viewBox="0 0 18 12" width="17" height="11"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg>
-              <svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .7 10.4 10.4 0 0 0 .8 3.6L2 4.9a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.8 6.8 0 0 0 8 4.3a6.8 6.8 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c.4 0 .8.1 1.1.4L8 11.3 6.9 10c.3-.3.7-.4 1.1-.4Z"/></svg>
-              <svg viewBox="0 0 27 12" width="25" height="11"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1 1.3-2S25.8 4.3 25 4Z" opacity=".4"/></svg>
-            </span>
-          </div>
-          <span class="sales-phone-island"></span>
-          <div class="sales-phone-notice">
-            <span class="sales-phone-app"><svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.3 3 11.3c0 2.3 1.3 4.3 3.3 5.6-.1 1-.6 2.2-1.5 3 1.9-.1 3.4-.8 4.4-1.7.9.2 1.8.3 2.8.3 5 0 9-3.3 9-7.2S17 4 12 4Z"/></svg></span>
-            <div>
-              <p class="sales-phone-from"><b>Jess - Brand Update</b><span>now</span></p>
-              <p>The brand update looks amazing. Thank you so much!</p>
-            </div>
-          </div>
-          <div class="sales-phone-head"><b>Today</b><span>Select</span></div>
-          <div class="sales-phone-roll">
-            <img src="/images/uploads/davidson-smart-home-lake-view-living-room.jpg" alt="" loading="lazy">
-            <img src="/images/uploads/rose-scale-technician-hard-hat.jpg" alt="" loading="lazy">
-            <img src="/images/uploads/davidson-smart-home-infinity-pool.jpg" alt="" loading="lazy">
-            <img src="/images/uploads/rose-scale-crane-lifting-test-weights.jpg" alt="" loading="lazy">
-            <img src="/images/uploads/davidson-smart-home-consultation.jpg" alt="" loading="lazy">
-            <span class="is-video" data-time="0:14"><img src="/images/uploads/rose-scale-crane-truck-foggy-site.jpg" alt="" loading="lazy"></span>
-            <img src="/images/uploads/davidson-lighting-control-rack.jpg" alt="" loading="lazy">
-            <img src="/images/uploads/rose-scale-cap-close-up.jpg" alt="" loading="lazy">
-            <img src="/images/uploads/rose-scale-crew-on-site.jpg" alt="" loading="lazy">
-            <img src="/images/uploads/davidson-branded-polo.jpg" alt="" loading="lazy">
-            <img src="/images/uploads/rose-scale-crane-hook.jpg" alt="" loading="lazy">
-            <span class="is-video" data-time="0:08"><img src="/images/uploads/rose-scale-truck-decal.jpg" alt="" loading="lazy"></span>
-            <img src="/images/uploads/davidson-owner-portrait-outdoors.jpg" alt="" loading="lazy">
-            <img src="/images/uploads/davidson-network-switch-close-up.jpg" alt="" loading="lazy">
-            <img src="/images/uploads/davidson-smart-home-kitchen-tablet-control.jpg" alt="" loading="lazy">
-          </div>
-          <div class="sales-phone-dock">
-            <p class="sales-phone-views"><span>Years</span><span>Months</span><span>Days</span><span class="is-on">All Photos</span></p>
-            <p class="sales-phone-tabs">
-              <span class="is-on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m6 17 4-5 3 3.5 2-2.5 3 4Z" fill="#fff"/></svg>Library</span>
-              <span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16.5s-4-2.4-4-5a2 2 0 0 1 4-.8 2 2 0 0 1 4 .8c0 2.6-4 5-4 5Z"/></svg>For You</span>
-              <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Albums</span>
-              <span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Search</span>
-            </p>
-            <span class="sales-phone-home"></span>
-          </div>
-        </div>
-        <span class="sales-phone-sticker"><span>Nobody</span><span>else</span><span>sees it</span></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 3. What you get: one card per piece, each with its own animated scene -->
-{% import "component/sales-scenes.njk" as scenes %}
-<section class="sales-section is-forest" id="included">
-  <div class="container">
-    <div class="sales-eyebrow"><span>WHAT YOU GET</span></div>
-    <h2 class="sales-title">Six pieces, <span class="sales-mark">one engine.</span></h2>
-    <p class="sales-intro">
-      Each piece works on its own. Together they turn a single project into a steady flow of new leads.
-      With our sister company Mind Fusion, we handle the whole process end to end.
-    </p>
-
-    <!-- One chapter per piece: a near-full-height row, screen and text swapping sides. Only the row on screen plays -->
-    <div class="sales-chapters">
-      {%- for p in pieces %}
-      <article class="sales-chapter" data-chapter>
-        {%- if loop.index0 == 1 %}
-        {#- Hero film: the 15s Crimson Cider cut plays on a muted loop (no animated scene) -#}
-        <div class="sales-chapter-screen" aria-hidden="true"><div class="sales-show-stage sales-show-film">
-          <video class="sales-show-video" muted loop playsinline preload="none" poster="/images/sales/film/crimson-15s-poster.jpg">
-            <source src="/images/crimson-cider-case-study-15s.mp4" type="video/mp4">
-          </video>
-          <span class="sales-show-word">{{ p.word }}</span>
-        </div></div>
-        {%- else %}
-        <div class="sales-chapter-screen" aria-hidden="true"><div class="sales-show-stage"><div class="sales-show-scene">
-{{ scenes.scene(loop.index, pieces) }}
-        </div></div></div>
-        {%- endif %}
-        <div class="sales-chapter-text">
-          <span class="sales-chapter-num">0{{ loop.index }}</span>
-          <h3 class="sales-chapter-name">{{ p.name }}</h3>
-          <p>{{ p.desc }}</p>
-        </div>
-      </article>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-
-<script>
-  // The chapter crossing the middle of the viewport is the one that plays: its scene animates (is-active)
-  // and the hero film runs; the rest dim and sit still. Reduced motion: everything stays still, poster up.
-  (() => {
-    const chapters = [...document.querySelectorAll('[data-chapter]')];
-    if (!chapters.length) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const setActive = active => chapters.forEach(chapter => {
-      const on = chapter === active;
-      if (chapter.classList.contains('is-on') === on) return;
-      chapter.classList.toggle('is-on', on);
-      const scene = chapter.querySelector('.sales-show-scene');
-      if (scene) scene.classList.toggle('is-active', on && !reduced);
-      const video = chapter.querySelector('video');
-      if (video) {
-        if (on && !reduced) { const started = video.play(); if (started && started.catch) started.catch(() => {}); } else video.pause();
-      }
-    });
-    const watch = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) setActive(entry.target);
-    }), { rootMargin: '-45% 0px -45% 0px' });
-    chapters.forEach(chapter => watch.observe(chapter));
-    // Leaving the section altogether stops whatever was playing
-    new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) setActive(null); })
-      .observe(document.querySelector('.sales-chapters'));
-  })();
-</script>
-
-<!-- 4. How it works: the four steps as flip cards in a pinned scroll -->
-{% include "component/process.njk" %}
-
-<!-- 5. Proof -->
-<section class="sales-section is-dark" id="proof">
-  <div class="container">
-    <div class="sales-eyebrow"><span>PROOF IN ACTION</span></div>
-    <h2 class="sales-title">We ran the full system for <span class="sales-mark">Davidson Smart Solutions.</span></h2>
-    <p class="sales-intro">
-      One project became a case study, a content library and a landing page that is now live and working for them.
-    </p>
-    {#- HEVC first (needs the full codec string, or browsers skip it), H.264 as the fallback.
-        Without JS the native controls stay and the big play button stays hidden. -#}
-    <figure class="sales-video" data-film>
-      <video controls playsinline preload="metadata" poster="/images/sales/film/crimson-poster.jpg" aria-label="Crimson Cider case study film">
-        <source src="/images/sales/film/Crimson-Cider-Case-Study.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90, mp4a.40.2"'>
-        <source src="/images/sales/film/Crimson-Cider-Case-Study-h264.mp4" type="video/mp4">
+<!-- Hero: the promise, with a round window onto the reel that opens to fill the screen as you scroll -->
+<section class="rd-ohero" data-orb>
+  <div class="rd-ohero-stage">
+    <div class="rd-ohero-media" data-orb-media>
+      <video muted loop playsinline preload="auto" poster="/rd/hero-poster.jpg" data-autoplay>
+        <source src="/hero.mp4" type="video/mp4">
       </video>
-      <button type="button" class="sales-video-play" hidden>
-        {#- Stepped "pixel" play triangle, drawn like the pixel arrow in the site's buttons -#}
-        <span class="sales-video-icon"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M0 0h2v14H0zM2 1h2v12H2zM4 3h2v8H4zM6 4h2v6H6zM8 5h2v4H8zM10 6h2v2h-2z"/></svg></span>
-        {#- Pixel pause bars, shown instead of the triangle once the film has been paused -#}
-        <span class="sales-video-icon is-pause"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 0h4v14H1zM7 0h4v14H7z"/></svg></span>
-        <span class="sales-video-label"><b data-film-title>Watch the film</b><span data-film-sub>Crimson Cider case study · 1:10</span></span>
-      </button>
-    </figure>
-    <script>
-      // Big play cue over the poster: the native button is too small to notice.
-      // Paused mid-film, the cue comes back with the pause icon
-      // and where you stopped, and clicking it resumes. After the film ends, reload it so the poster and the cue come back.
-      document.querySelectorAll('[data-film]').forEach(film => {
-        const video = film.querySelector('video');
-        const play = film.querySelector('.sales-video-play');
-        const title = film.querySelector('[data-film-title]');
-        const sub = film.querySelector('[data-film-sub]');
-        const start = { title: title.textContent, sub: sub.textContent };
-        const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-        video.controls = false;
-        play.hidden = false;
-        play.addEventListener('click', () => {
-          video.controls = true;
-          const started = video.play();
-          if (started && started.catch) started.catch(() => {});
-        });
-        video.addEventListener('play', () => {
-          film.classList.add('is-playing');
-          film.classList.remove('is-paused');
-        });
-        video.addEventListener('pause', () => {
-          if (video.ended) return;
-          film.classList.remove('is-playing');
-          film.classList.add('is-paused');
-          title.textContent = 'Paused';
-          sub.textContent = clock(video.currentTime) + ' / ' + clock(video.duration || 70) + ' · Click to resume';
-        });
-        video.addEventListener('ended', () => {
-          film.classList.remove('is-playing', 'is-paused');
-          title.textContent = start.title;
-          sub.textContent = start.sub;
-          video.controls = false;
-          video.load();
-        });
-      });
-    </script>
-    <div class="sales-stats">
-      <div class="sales-stat">
-        <span class="sales-stat-num">1</span>
-        <p>project became a full library of video, photo and ad content</p>
-      </div>
-      <div class="sales-stat">
-        <span class="sales-stat-num">3</span>
-        <p>funnel stages running at once, each with its own message</p>
-      </div>
-      <div class="sales-stat">
-        <span class="sales-stat-num">1</span>
-        <p>destination for every ad: the landing page</p>
-      </div>
     </div>
-    <figure class="sales-quote">
-      <blockquote>
-        “Thanks to Amp, we went from creative chaos to total strategic clarity. I am now completely confident that we are
-        executing what is best for our business.”
-      </blockquote>
-      <figcaption>
-        <img src="/images/justin-davidson.jpg" alt="" width="56" height="56">
-        <span><strong>Justin Davidson</strong> Davidson Smart Solutions</span>
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- 6. Who it's for: one dark panel, a client photo beside the headline, the fit lists and the call to action -->
-<section class="sales-section is-cream" id="fit">
-  <div class="container">
-    <div class="sales-fit">
-      <div class="sales-fit-photo"><img src="/images/strategic-content-seo.avif" alt="" loading="lazy"></div>
-      <div class="sales-fit-body">
-        <span class="sales-fit-label">Who it's for</span>
-        <h2 class="sales-fit-title">For great work nobody's seen.</h2>
-        <p class="sales-fit-lede">Built for businesses that do great work but still rely on word of mouth. If that's you, we turn one project into a <b>steady flow of new leads.</b></p>
-        <div class="sales-fit-cols">
-          <div>
-            <span class="sales-fit-label">You're a fit if</span>
-            <ul>
-              <li>You run a service business, trade, manufacturer or B2B company</li>
-              <li>You have a standout project with real results</li>
-              <li>You have a customer happy to talk about it</li>
-              <li>You are ready to grow beyond referrals</li>
-            </ul>
-          </div>
-          <div class="sales-fit-no">
-            <span class="sales-fit-label">Not yet if</span>
-            <ul>
-              <li>You don't have a finished project to show yet</li>
-              <li>You want one-off content with no plan to put it to work</li>
-              <li>You would rather run stock footage and generic ads</li>
-            </ul>
-          </div>
+    {#- The circle starts as the AMP logo with its radio waves (grainy stills, drawn by
+        utils/redesign-hero-art.mjs); the first scroll fades both away to the reel.
+        (The spot is what rd.js measures for the circle, so only its children move.) -#}
+    <div class="rd-ohero-spot" aria-hidden="true" data-orb-spot>
+      <img class="rd-waves" src="/rd/art/waves.webp" alt="" width="1980" height="1980" fetchpriority="high">
+      <img class="rd-ohero-logo" src="/rd/art/logo.webp" alt="" width="900" height="900" fetchpriority="high">
+    </div>
+    <div class="rd-ohero-copy rd-wrap">
+      <h1 class="rd-mega" data-split>Turn your best work into your best <em>salesperson.</em></h1>
+      <div class="rd-ohero-foot">
+        <p class="rd-lead" data-reveal>For established and new service businesses, trades, manufacturers and B2B companies ready to grow beyond referrals.</p>
+        <div class="rd-actions" data-reveal style="--d: .15s">
+          <a href="#scorecard" class="rd-btn">Take the quiz <span class="rd-btn-arrow" aria-hidden="true">→</span></a>
+          <a href="#work" class="rd-link">See the work <span aria-hidden="true">→</span></a>
         </div>
-        <div class="sales-fit-cta">
-          <a href="#cta" class="sales-fit-btn">Sounds like you? Book a call →</a>
-          <span>Not ready? Start with an AMP Deck™ session.</span>
-        </div>
-        <p class="sales-fit-line"><b>One project</b> · one story · <b>every channel</b> · new leads</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Why AMP: the team as a strip of film, two rows running in opposite directions (no names, just the people) -->
-{#- Ordered so the same person never sits next to themselves, in either row or where the loop joins -#}
-{%- set crew = [] -%}
-{%- for n in ["director-on-set", "portrait-black-and-white", "editor-at-laptop", "producer-smiling", "behind-the-scenes", "off-duty-with-dog", "portrait-waterfront", "portrait-outdoors", "planning-session", "directing-client-shoot"] %}{% set crew = (crew.push("/images/sales/team/amp-crew-" + n + ".jpg"), crew) %}{% endfor %}
-<section class="sales-section is-forest sales-crew" id="team">
-  <div class="container">
-    <div class="sales-crew-copy">
-      <div class="sales-eyebrow"><span>WHY AMP</span></div>
-      <h2 class="sales-title">We don't just make content. We build <span class="sales-gold">systems that bring in business.</span></h2>
-      <p class="sales-intro">
-        AMP Visual Media is a strategy-driven creative agency based in Belleville, Ontario. Strategy, production, web
-        and ads live under one roof, so your story stays sharp from the first interview to the final click.
-      </p>
-      <p class="sales-intro">We built this system because we have seen what real proof can do for a business. Now we build it for yours.</p>
-    </div>
-  </div>
-  <div class="sales-film" role="img" aria-label="The AMP team at work on shoots and in the studio">
-    <div class="sales-film-row"><div class="sales-film-track">{% for r in range(0, 2) %}{% for p in crew %}<figure><img src="{{ p }}" alt="" loading="lazy"></figure>{% endfor %}{% endfor %}</div></div>
-    <div class="sales-film-row is-back"><div class="sales-film-track">{% for r in range(0, 2) %}{% for p in crew | reverse %}<figure><img src="{{ p }}" alt="" loading="lazy"></figure>{% endfor %}{% endfor %}</div></div>
-  </div>
-</section>
-
-<!-- 7. Questions: cost, time and risk. Each question shows its key number before it is opened -->
-<section class="sales-section is-cream" id="questions">
-  <div class="container sales-faq-grid">
-    <div>
-      <div class="sales-eyebrow"><span>QUESTIONS</span></div>
-      <h2 class="sales-title">Cost, time and risk, answered <span class="sales-mark is-ink">up front.</span></h2>
-      <p class="sales-faq-lead">No surprises later. Here's what people ask us before they book.</p>
-      <div class="sales-faq-ask">
-        <span class="sales-faq-ask-label">Still have a question?</span>
-        <a href="mailto:hi@ampvisualmedia.com">hi@ampvisualmedia.com</a>
-        <a href="tel:+13438892770">(343) 889-2770</a>
-      </div>
-    </div>
-    <div class="sales-faq">
-      {%- for faq in faqs %}
-      <details>
-        <summary><span class="sales-faq-num">Q.{{ "0" if loop.index < 10 }}{{ loop.index }}</span><span class="sales-faq-q">{{ faq.q | e }}</span><span class="sales-faq-stat"><b>{{ faq.stat | e }}</b><small>{{ faq.statLabel | e }}</small></span><span class="sales-faq-icon" aria-hidden="true"></span></summary>
-        <p>{{ faq.a | e }}</p>
-      </details>
-      {%- endfor %}
+    <div class="rd-ohero-cap" aria-hidden="true">
+      <b>Behind the scenes.<span>AMP at work.</span></b>
+      <a href="/work/" class="rd-btn" tabindex="-1">See the work <span class="rd-btn-arrow">→</span></a>
     </div>
   </div>
 </section>
 
-<!-- ScoreApp quiz embed -->
-<section class="sales-section is-cream" id="scorecard">
-  <div class="container">
-    <div data-sa-url="https://ba08109a-8a9b-4ba8-81b3-ecdb49ae0ab3.scoreapp.com/?sa_hide_header=1&sa_hide_footer=1&sa_target=_top" data-sa-view="inline" style="max-width: 100%; width: 100%" data-sa-auto-height="1"></div>
-    <script src="https://static.scoreapp.com/js/integration/v1/embedding.js?v=iz0RC0"></script>
+<!-- Intro (white): the headline with the ticker, and the problem beside it -->
+<section class="rd-section is-light rd-intro" id="problem" data-theme="light" data-chapter="The problem">
+  <div class="rd-wrap rd-intro-top">
+    <h2 class="rd-display" aria-label="We turn one project into a case study film, a content library, a landing page, a paid funnel and new leads.">We turn one project into
+      <span class="rd-swap" data-swap aria-hidden="true"><span class="is-on">a case study film.</span><span>a content library.</span><span>a landing page.</span><span>a paid funnel.</span><span>new leads.</span></span>
+    </h2>
+    <p class="rd-intro-text" data-words>Your best sales asset is sitting in a few phone photos. The job that proves you're the right call lives in a camera roll and a happy text message, and nobody else ever sees it.</p>
   </div>
 </section>
 
-{#- FAQ schema: built from the same questions as the section above, so the two can't drift apart -#}
-{%- set faqEntities = [] -%}
-{%- for faq in faqs -%}
-  {%- if faq.schema !== false -%}
-    {%- set faqEntities = (faqEntities.push({ "@type": "Question", "name": faq.q, "acceptedAnswer": { "@type": "Answer", "text": faq.a } }), faqEntities) -%}
-  {%- endif -%}
-{%- endfor %}
-<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqEntities } | dump | safe }}</script>
+{% include "site/parts/work.njk" %}
 
-{% include "component/contact.njk" %}
+{% include "site/parts/pieces.njk" %}
+
+{% include "site/parts/process.njk" %}
+
+{% include "site/parts/fit.njk" %}
+
+<!-- Why AMP: a manifesto that lights up line by line (the team is on the Approach page) -->
+<section class="rd-section is-light" id="about" data-theme="light" data-chapter="Why AMP">
+  <div class="rd-wrap">
+    <span class="rd-kicker" style="text-align: center">Why AMP</span>
+    <div class="rd-manifesto">
+      <p data-words>We don't just make content.</p>
+      <p data-words>We build systems that bring in business.</p>
+      <p data-words>Strategy, production, web and ads,</p>
+      <p data-words>under one roof, wherever you're based.</p>
+    </div>
+    <p class="rd-manifesto-sub" data-reveal>Your story stays sharp from the first interview to the final click. We built this system because we've seen what real proof can do for a business. Now we build it for yours.</p>
+  </div>
+</section>
+
+{%- set faqLight = true %}
+{% include "site/parts/faq.njk" %}
+
+<!-- Scorecard: the quiz the hero points to -->
+<section class="rd-section" id="scorecard" data-chapter="The quiz">
+  <div class="rd-wrap">
+    <div class="rd-head rd-head--split">
+      <h2 class="rd-h2" data-split>Not sure where to start? <em>Take the quiz.</em></h2>
+      <p class="rd-lead is-muted" data-reveal>A few questions. A clear picture of where to start.</p>
+    </div>
+    <div class="rd-score-embed">
+      <div data-sa-url="https://ba08109a-8a9b-4ba8-81b3-ecdb49ae0ab3.scoreapp.com/?sa_hide_header=1&sa_hide_footer=1&sa_target=_top" data-sa-view="inline" style="max-width: 100%; width: 100%" data-sa-auto-height="1"></div>
+      <script src="https://static.scoreapp.com/js/integration/v1/embedding.js?v=iz0RC0"></script>
+    </div>
+  </div>
+</section>
+

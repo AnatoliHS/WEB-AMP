@@ -21,9 +21,8 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addTemplateFormats("md");
   
-  eleventyConfig.addLayoutAlias("default", "default.njk");
-
-  eleventyConfig.addGlobalData("layout", "default");
+  // Every page uses the site layout unless it says otherwise
+  eleventyConfig.addGlobalData("layout", "site/layout.njk");
 
   // Decap CMS admin: copied as-is, not built as a page
   eleventyConfig.addPassthroughCopy("src/admin");

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set pageTitle = title | default("AMP Visual Media") %}
+  {%- set pageDescription = description | default("AMP turns one real client project into a case study film, a content library, a landing page and a paid funnel that keeps bringing in new leads.") %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
+  <meta name="theme-color" content="#0d0a0a">
+
+  {#- Share image: a page's own `ogImage`, else the default card -#}
+  <meta property="og:type" content="{{ ogType | default("website") }}">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {%- if ogImage %}
+  <meta property="og:image" content="{{ site.url }}{{ ogImage }}">
+  {%- else %}
+  <meta property="og:image" content="{{ site.url }}/images/amp-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {%- endif %}
+  <meta property="og:image:alt" content="{{ (ogImageAlt or site.name) | e }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ pageTitle }}">
+  <meta name="twitter:description" content="{{ pageDescription }}">
+  <meta name="twitter:image" content="{{ site.url }}{{ ogImage or "/images/amp-share.png" }}">
+
+  {%- if page.url == "/" %}
+  <!-- Business details for search engines (homepage only) -->
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": site.url + "/#organization",
+    "name": site.name,
+    "url": site.url + "/",
+    "logo": site.url + "/images/amp-logo.png",
+    "image": site.url + "/images/amp-share.png",
+    "email": site.email,
+    "telephone": site.telephone,
+    "areaServed": { "@type": "Country", "name": "Canada" },
+    "sameAs": site.social
+  } | dump | safe }}</script>
+  {%- endif %}
+
+  <link rel="icon" type="image/png" href="/images/amp-logo.png">
+  <link rel="apple-touch-icon" href="/images/amp-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/rd/rd.css">
+  {#- Motion styles only apply once JS runs. Arriving from another page of the site, the curtain covers the first paint
+      (rd.js lifts it); the flag lives in sessionStorage for one hop only. -#}
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      if (sessionStorage.getItem('rd-curtain') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rd-arriving');
+    } catch (e) {}
+  </script>
+
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '816991240825587');
+    fbq('track', 'PageView');
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href*="calendar.app.google"]');
+      if (a) fbq('track', 'Schedule');
+    });
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=816991240825587&ev=PageView&noscript=1"/></noscript>
+</head>
+<body class="rd">
+  <a class="rd-skip" href="#main">Skip to content</a>
+  <div class="rd-blurband" aria-hidden="true"></div>
+  {% include "site/nav.njk" %}
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  {#- Chapter marker: the section you're in, bottom left, with how far down the page you are -#}
+  <div class="rd-chapter" aria-hidden="true" data-chapter-hud><i class="rd-chapter-dot"></i><span class="rd-chapter-n"></span><span class="rd-chapter-label"></span><span class="rd-chapter-bar"><i></i></span></div>
+  {% include "site/footer.njk" %}
+
+  <div class="rd-curtain" aria-hidden="true"><div class="rd-curtain-sheet"></div></div>
+
+
+  <script src="/rd/lenis.min.js" defer></script>
+  <script src="/rd/rd.js" defer></script>
+</body>
+</html>
