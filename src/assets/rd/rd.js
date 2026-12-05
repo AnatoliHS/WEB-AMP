@@ -163,7 +163,16 @@
     });
   }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
   // Wait for the curtain before revealing what's under it
-  const startReveals = () => $$('[data-reveal], [data-split]').forEach(el => revealer.observe(el));
+  // Anything already on screen reveals at once: the observer ignores the bottom tenth of the screen, and copy pinned
+  // there (the home hero's lead on tall phones) would otherwise wait for a first touch to appear
+  const startReveals = () => $$('[data-reveal], [data-split]').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight) {
+      el.classList.add('is-in');
+      $$('[data-count]', el).forEach(countUp);
+    } else {
+      revealer.observe(el);
+    }
+  });
   if (root.classList.contains('rd-arriving')) setTimeout(startReveals, 450); else startReveals();
 
   /* ======================================================================

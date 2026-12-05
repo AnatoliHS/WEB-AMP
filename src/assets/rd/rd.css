@@ -313,8 +313,15 @@ body.rd-menu-open .rd-nav .rd-menu-btn-icon i { background: var(--ink); }
 .rd-ohero-cap b { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.05em; line-height: 0.95; }
 .rd-ohero-cap b span { display: block; color: rgba(246, 243, 238, 0.6); }
 @media (max-width: 800px) {
-  .rd-ohero-spot { right: auto; left: 50%; top: calc(var(--nav-h) + 2svh); width: min(64vw, 32svh); transform: translateX(-50%); }
+  /* Phones: a smaller logo and no buttons under the lead, so the logo and the headline each get room to breathe */
+  .rd-ohero-spot { right: auto; left: 50%; top: calc(var(--nav-h) + 3svh); width: min(56vw, 26svh); transform: translateX(-50%); }
   .rd-ohero-foot { flex-direction: column; align-items: start; }
+  .rd-ohero-foot .rd-actions { display: none; }
+}
+/* Short phones (an SE with its browser bars): the headline alone nearly fills the screen, so it steps down a size */
+@media (max-width: 800px) and (max-height: 620px) {
+  .rd-ohero-copy .rd-mega { font-size: 2.85rem; }
+  .rd-ohero-spot { width: min(56vw, 24svh); }
   .rd-ohero-cap { flex-direction: column; align-items: start; }
 }
 
@@ -496,10 +503,15 @@ body.rd-menu-open .rd-nav .rd-menu-btn-icon i { background: var(--ink); }
 .rd-poster-title { margin-top: 1.5rem; font-size: clamp(1.7rem, 2.6vw, 2.9rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
 .rd-poster-line { margin-top: .8rem; max-width: 36ch; font-size: var(--fs-body); font-weight: 500; letter-spacing: -0.015em; line-height: 1.4; color: var(--text-2); text-wrap: pretty; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .rd-poster:hover .rd-poster-art img { transform: scale(1.035); } }
+/* Phones and tablets: one list, each poster at 40% beside its title and line, so the six fit in about one screen
+   and the words lead rather than caption the art */
 @media (max-width: 800px) {
-  .rd-posters { display: flex; gap: .75rem; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
-  .rd-posters::-webkit-scrollbar { display: none; }
-  .rd-poster { flex: 0 0 min(78vw, 24rem); scroll-snap-align: start; }
+  .rd-posters { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .js .rd-poster[data-reveal] { transition-delay: 0s; }
+  .rd-poster { display: grid; grid-template-columns: 40% minmax(0, 1fr); column-gap: 1rem; align-items: center; }
+  .rd-poster-art { grid-row: span 2; }
+  .rd-poster-title { margin-top: 0; font-size: 1.5rem; align-self: end; }
+  .rd-poster-line { margin-top: .4rem; font-size: .95rem; align-self: start; }
 }
 
 /* ==========================================================================
@@ -619,7 +631,10 @@ body.rd-menu-open .rd-nav .rd-menu-btn-icon i { background: var(--ink); }
 @media (min-width: 901px) { .rd-deck--steps.is-live .rd-deck-copy > :last-child { margin-block: auto; } }
 @media (max-width: 900px) {
   .rd-deck--steps .rd-deck-step-name { font-size: clamp(3rem, 14.5vw, 6rem); }
-  .rd-deck--steps.is-live .rd-deck-card { --cw: min(58vw, 42svh * 5 / 7); top: 39%; }
+  /* The card fills the band between the "How it works" label (its bottom sits at nav + 3rem) and The AMP Deck link
+     (at 65svh), with about 2rem clear above and 1rem below, so on short phones it never runs into the label. `top` is
+     the card's centre (it is pulled up by 0.7 of its width, half its 5:7 height). */
+  .rd-deck--steps.is-live .rd-deck-card { --cw: min(58vw, (65svh - var(--nav-h) - 6rem) * 5 / 7); top: calc((var(--nav-h) + 5rem + 65svh - 1rem) / 2); }
   .rd-deck.is-live .rd-deck-link { left: 50%; top: 65svh; }
 }
 
@@ -1036,7 +1051,12 @@ html.lenis, html.lenis body { height: auto; }
 .rd-principles h3 { font-size: clamp(1.6rem, 2.05vw, 2.4rem); font-weight: 600; letter-spacing: -0.05em; line-height: .95; }
 .rd-principles p { color: var(--text-2); line-height: 1.45; max-width: 32ch; }
 @media (max-width: 1000px) { .rd-principles { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .rd-principles { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .rd-principles { grid-template-columns: 1fr; }
+  /* Stacked, 01 and 02 no longer sit beside the next panel, so the sliver of its art at their right edge (02's sun
+     rays, 03's ribbon) reads as stray. Widen them so that last ~8% runs off the right edge and is clipped. */
+  .rd-principles li:nth-child(-n+2) img { width: calc(100% / .92); }
+}
 
 /* Approach: how AMP works */
 .rd-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -1120,7 +1140,16 @@ html.lenis, html.lenis body { height: auto; }
 .rd-st-shifts > .rd-st-more { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.75rem; }
 .rd-st-more p { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.05em; line-height: .98; text-wrap: balance; }
 @media (max-width: 1080px) { .rd-st-shifts { grid-template-columns: 1fr; } }
-@media (max-width: 600px) { .rd-st-shifts > li { grid-template-columns: 1fr; } .rd-st-shifts img { width: 62%; } }
+/* Phones: each shift sized to read as one screen (picture capped just under half the screen height, so the big number,
+   title and line fit beneath it), with a plain gap between shifts rather than full-height cells. */
+@media (max-width: 600px) {
+  .rd-st-shifts { row-gap: 4.5rem; }
+  .rd-st-shifts > li { grid-template-columns: 1fr; gap: 1.5rem; }
+  .rd-st-shifts img { width: min(100%, 44svh); justify-self: center; }
+  .rd-st-shifts b { font-size: 3.6rem; }
+  .rd-st-shifts h3 { font-size: 2.3rem; line-height: 1; letter-spacing: -0.05em; margin-top: 1rem; }
+  .rd-st-shifts li div p { font-size: 1.2rem; line-height: 1.4; margin-top: .9rem; }
+}
 
 /* The two documents */
 .rd-st-docs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
@@ -1244,4 +1273,38 @@ html.rd-light .rd-cs-needs b { color: var(--cs-label); } /* only on white, the g
   .rd-cs-needs li { row-gap: .5rem; }
   .is-device .is-swipe { display: inline; }
   .is-device .is-wheel { display: none; }
+}
+
+/* ==========================================================================
+   Phone pass (600px and under; desktop untouched). Wider side margins, section headings a step further from the
+   body, more air in multi-line leads, nothing under 14px, and footer links and text links big enough to tap.
+   ========================================================================== */
+@media (max-width: 600px) {
+  :root { --gutter: 1.25rem; --fs-h2: 3rem; --fs-small: 1rem; }
+  .rd-lead, .rd-intro-text { line-height: 1.22; }
+  .rd-cs-overview { font-size: 1.45rem; line-height: 1.16; }
+  .rd-num, .rd-wcard-num, .rd-fitx-label, .rd-principles-n, .rd-footer-bottom { font-size: .875rem; }
+  /* Taps: a taller hit area without moving anything */
+  .rd-link { padding-block: .65rem; margin-block: -.65rem; }
+  .rd-footer-nav { gap: 0 1.5rem; }
+  .rd-footer-nav a { font-size: 1.375rem; padding-block: .3rem; }
+  .rd-footer-col { gap: 0; }
+  .rd-footer-col a { padding-block: .3rem; }
+  .rd-footer-col b { margin-bottom: .35rem; }
+  /* Visit (the address and the long email) takes the full width, below Solutions and Follow */
+  .rd-footer-col:nth-of-type(2) { grid-column: 1 / -1; order: 1; }
+}
+/* Headline words blur into focus, and phone browsers (Safari most of all) clip a blurred element to its box. With the
+   headlines' tight leading and tracking, the tails of y and p and the right edge of t sit outside each word's box, so
+   they were cut off until the blur ended, then popped in late. Room inside each word for the whole letter, given back
+   by an equal negative margin so nothing moves. */
+@media (max-width: 800px) {
+  .js [data-split] .rd-w { padding: .1em .12em .28em; margin: -.1em -.12em -.28em; }
+  /* The same for the phrases that cycle through a blur ("We turn one project into a case study film.") */
+  .rd-swap > span { padding: .1em .12em .28em; margin: -.1em -.12em -.28em; }
+}
+/* Phones: the cycling phrases never wrap, and the longest ("a content library.") ran past the screen edge on a 360px
+   phone. That heading scales with the screen so every phrase fits. */
+@media (max-width: 600px) {
+  .rd-intro .rd-display { font-size: min(var(--fs-display), 12vw); }
 }
