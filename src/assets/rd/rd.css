@@ -1196,6 +1196,68 @@ html.lenis, html.lenis body { height: auto; }
 .rd-st-links { display: grid; gap: .75rem; justify-items: start; margin-top: 1rem; }
 
 /* ==========================================================================
+   Study 2027 tab (site/study-tab.njk): phones and tablets only, where the nav's
+   "Study 2027" link is folded into the menu. A slim amber tab on the right edge
+   pulls out a preview drawer; its download form slides in over the preview.
+   ========================================================================== */
+.rd-stab { display: none; }
+@media (max-width: 1080px) { .rd-stab:not([hidden]) { display: block; } }
+body.rd-menu-open .rd-stab { display: none; }
+.rd-stab-scrim { position: fixed; inset: 0; z-index: 79; background: rgba(13, 10, 10, .62); opacity: 0; pointer-events: none; }
+.rd-stab.is-open .rd-stab-scrim { pointer-events: auto; }
+.rd-stab-drawer {
+  /* Always dark, whatever ground the page has faded to */
+  --text: var(--paper); --text-2: rgba(246, 243, 238, .62); --text-3: rgba(246, 243, 238, .38); --line: rgba(246, 243, 238, .14); --accent: var(--amber);
+  position: fixed; top: 0; right: 0; z-index: 80; height: 100%; height: 100dvh; width: min(86vw, 26rem);
+  background: var(--ink-2); color: var(--text); border-left: 1px solid var(--line);
+  transform: translateX(100%); touch-action: pan-y; will-change: transform;
+}
+.rd-stab-drawer.is-anim { transition: transform .55s var(--ease); }
+.rd-stab-scrim.is-anim { transition: opacity .55s var(--ease); }
+.rd-stab-tab {
+  /* svh, not %: the drawer grows as the phone's address bar hides on scroll, and the tab must not move with it */
+  position: absolute; right: 100%; top: 58%; top: 58svh; width: 28px; height: 124px; border-radius: 12px 0 0 12px;
+  background: var(--amber); color: var(--ink); display: grid; place-items: center;
+  box-shadow: -10px 0 30px -8px rgba(237, 156, 0, .45); touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.rd-stab-tab::before { content: ""; position: absolute; top: 9px; left: 9px; width: 10px; height: 3px; border-radius: 2px; background: rgba(13, 10, 10, .4); }
+.rd-stab-tab span { writing-mode: vertical-rl; rotate: 180deg; font-size: .8125rem; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+.rd-stab-tab:focus-visible { outline-offset: -4px; }
+.rd-stab-panel { position: relative; height: 100%; overflow: hidden; }
+/* Each view has its own ground, and the form slides in on top, so the preview never shows through it */
+.rd-stab-view { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: var(--ink-2); transition: transform .55s var(--ease), opacity .55s var(--ease), visibility 0s .55s; }
+.rd-stab-view::-webkit-scrollbar { display: none; }
+.rd-stab-formview { z-index: 1; transform: translateX(100%); visibility: hidden; padding: 4.5rem 1.4rem 2rem; box-shadow: -24px 0 40px -20px rgba(0, 0, 0, .7); }
+/* A view turns visible the moment it starts sliding in, and hidden only once it has slid out */
+.rd-stab-preview { transition: transform .55s var(--ease), opacity .55s var(--ease), visibility 0s; }
+.rd-stab.is-form .rd-stab-preview { transform: translateX(-30%); opacity: .4; visibility: hidden; transition: transform .55s var(--ease), opacity .55s var(--ease), visibility 0s .55s; }
+.rd-stab.is-form .rd-stab-formview { transform: none; visibility: visible; transition: transform .55s var(--ease); }
+.rd-stab-close { position: absolute; top: .9rem; right: .9rem; z-index: 2; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: rgba(13, 10, 10, .6); color: var(--paper); font-size: 1.4rem; line-height: 1; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.rd-stab-art { width: 100%; aspect-ratio: 1; max-height: 44svh; object-fit: cover; background: var(--ink-3); }
+.rd-stab-body { padding: 1.4rem 1.4rem 2rem; display: grid; gap: .75rem; }
+.rd-stab-k { font-size: .875rem; font-weight: 600; color: var(--amber); }
+.rd-stab-h { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.05em; line-height: 1; text-wrap: balance; }
+.rd-stab-body p { color: var(--text-2); font-size: 1rem; }
+html .rd-stab .rd-btn { --b-bg: var(--amber); --b-fg: var(--ink); justify-content: center; width: 100%; }
+@media (hover: hover) { html .rd-stab .rd-btn:hover { --b-bg: var(--paper); --b-fg: var(--ink); } }
+.rd-stab-go { margin-top: .5rem; }
+.rd-stab-ghost { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 3.1rem; border-radius: 999px; border: 1px solid rgba(246, 243, 238, .4); font-size: .9375rem; font-weight: 600; }
+.rd-stab-back { position: absolute; top: .9rem; left: .9rem; display: inline-flex; align-items: center; gap: .4rem; height: 2.75rem; padding: 0 1rem 0 .7rem; border-radius: 999px; font-size: .9375rem; font-weight: 600; }
+.rd-stab-back:hover { background: rgba(246, 243, 238, .08); }
+.rd-stab .rd-form { gap: 1.1rem; padding-top: 0; }
+.rd-stab .rd-sub { font-size: 1rem; margin-top: .6rem; }
+.rd-stab .rd-field input { background: var(--ink); font-size: 1rem; }
+.rd-stab .rd-form-submit { justify-self: stretch; }
+.rd-stab .rd-small a { text-decoration: underline; }
+.rd-stab .rd-form-success { background: var(--ink-3); padding: 1.5rem; gap: .75rem; }
+.rd-stab .rd-form-success-title { font-size: 2.1rem; }
+.rd-stab-links { display: grid; gap: .5rem; margin-block: .25rem .25rem; }
+.rd-stab-links a { display: flex; justify-content: space-between; align-items: center; min-height: 3.1rem; padding: 0 1rem; border-radius: 12px; background: var(--ink-2); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  .rd-stab-drawer.is-anim, .rd-stab-scrim.is-anim, .rd-stab-view, .rd-stab.is-form .rd-stab-formview { transition: none; }
+}
+
+/* ==========================================================================
    Case studies. --cs-* are the client's colours from the CMS; they stay inside the phase cards, and everything else
    keeps the site's grounds, type and accent.
    ========================================================================== */

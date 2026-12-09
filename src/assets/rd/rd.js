@@ -689,18 +689,19 @@
      Study page: every download button opens one form. Once it has been sent,
      the buttons download straight away.
      ====================================================================== */
+  const saveFile = href => {
+    const a = document.createElement('a');
+    a.href = href;
+    a.download = '';
+    document.body.append(a);
+    a.click();
+    a.remove();
+  };
   const report = $('[data-report]');
   if (report) {
     const form = $('form', report);
     let links = null;
-    const download = id => {
-      const a = document.createElement('a');
-      a.href = links[id];
-      a.download = '';
-      document.body.append(a);
-      a.click();
-      a.remove();
-    };
+    const download = id => saveFile(links[id]);
     $$('[data-report-open]').forEach(btn => {
       btn.setAttribute('aria-haspopup', 'dialog');
       btn.addEventListener('click', e => {
@@ -723,6 +724,124 @@
     report.addEventListener('close', () => { if (lenis) lenis.start(); });
     $('[data-report-close]', report).addEventListener('click', () => report.close());
     report.addEventListener('mousedown', e => { if (e.target === report) report.close(); });
+  }
+
+  /* ======================================================================
+     Study 2027 tab (phones and tablets): tap or drag the tab on the right
+     edge to pull out the preview; drag it back, tap outside, ✕ or Esc to
+     put it away. Download slides the report form in; Back slides it out.
+     ====================================================================== */
+  const stab = $('[data-stab]');
+  if (stab) {
+    const drawer = $('[data-stab-drawer]', stab);
+    const tab = $('[data-stab-tab]', stab);
+    const panel = $('[data-stab-panel]', stab);
+    const scrim = $('[data-stab-scrim]', stab);
+    const form = $('form', stab);
+    const art = $('img[data-src]', stab);
+    let open = false;
+    let pos = null; // px the drawer is pushed right; null until measured
+    let drag = null;
+    let links = null;
+    const width = () => drawer.offsetWidth || 1;
+    const paint = p => {
+      pos = p;
+      drawer.style.transform = `translateX(${p}px)`;
+      scrim.style.opacity = String(1 - p / width());
+    };
+    const animate = on => { drawer.classList.toggle('is-anim', on); scrim.classList.toggle('is-anim', on); };
+    const showForm = on => {
+      stab.classList.toggle('is-form', on);
+      if (on) { $('[data-stab-back]', stab).focus({ preventScroll: true }); form.dispatchEvent(new Event('rd:open')); }
+      else $('[data-stab-download]', stab).focus({ preventScroll: true });
+    };
+    const setOpen = (next, focus) => {
+      const was = open;
+      open = next;
+      animate(true);
+      paint(open ? 0 : width());
+      stab.classList.toggle('is-open', open);
+      tab.setAttribute('aria-expanded', String(open));
+      panel.inert = !open;
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (lenis) { if (open) lenis.stop(); else if (was) lenis.start(); }
+      if (open && art && art.dataset.src) { art.src = art.dataset.src; art.removeAttribute('data-src'); }
+      if (open && focus) $('[data-stab-close]', stab).focus({ preventScroll: true });
+      if (!open && was) {
+        if (stab.contains(document.activeElement)) tab.focus({ preventScroll: true });
+        // Next time it opens on the preview, unless the form was sent (then the links stay)
+        if (!form.classList.contains('is-sent')) setTimeout(() => { if (!open) stab.classList.remove('is-form'); }, 550);
+      }
+    };
+
+    stab.hidden = false;
+    paint(width());
+    new ResizeObserver(() => { animate(false); paint(open ? 0 : width()); }).observe(drawer);
+
+    // Dragging: from the tab at any time, or sideways across the open drawer (vertical moves scroll it)
+    const down = e => {
+      if (e.button > 0) return;
+      if (e.currentTarget === drawer && (e.target.closest('[data-stab-tab]') || !open)) return;
+      if (e.target.closest('a, button:not([data-stab-tab]), input, label')) return;
+      drag = { x: e.clientX, y: e.clientY, start: pos, axis: e.currentTarget === tab ? 'x' : null, moved: false, id: e.pointerId, el: e.currentTarget };
+      // The tab is narrow: hold on to the pointer from the start, or a quick drag leaves it behind
+      if (e.currentTarget === tab) tab.setPointerCapture(e.pointerId);
+    };
+    const move = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.axis) {
+        if (Math.abs(dx) + Math.abs(dy) < 8) return;
+        drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (drag.axis === 'y') { drag = null; return; }
+      }
+      if (!drag.moved) {
+        if (Math.abs(dx) < 6) return;
+        drag.moved = true;
+        drag.el.setPointerCapture(drag.id);
+        animate(false);
+      }
+      paint(clamp(drag.start + dx, 0, width()));
+    };
+    const up = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag;
+      drag = null;
+      if (!d.moved) { if (d.el === tab) setOpen(!open, true); return; }
+      const v = e.clientX - d.x;
+      // A flick decides; otherwise whichever side it's nearer
+      setOpen(Math.abs(v) > 50 ? v < 0 : pos < width() / 2, false);
+    };
+    [tab, drawer].forEach(el => {
+      el.addEventListener('pointerdown', down);
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerup', up);
+      el.addEventListener('pointercancel', () => { if (drag) { drag = null; setOpen(open); } });
+    });
+    // Keyboard (pointer taps are handled on pointerup)
+    tab.addEventListener('click', e => { if (e.detail === 0) setOpen(!open, true); });
+    scrim.addEventListener('click', () => setOpen(false));
+    $('[data-stab-close]', stab).addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !open) return;
+      if (stab.classList.contains('is-form') && !form.classList.contains('is-sent')) showForm(false);
+      else setOpen(false);
+    });
+    // Leaving for the Study page: put it away so it isn't open on the way back
+    $$('a[href^="/2027-marketing-report/"]', stab).forEach(a => a.addEventListener('click', () => setOpen(false)));
+    window.addEventListener('pageshow', e => { if (e.persisted && open) setOpen(false); });
+    // Nothing behind the menu
+    if (menuBtn) menuBtn.addEventListener('click', () => { if (open) setOpen(false); });
+
+    // Download: the form, once; after it has been sent, straight to the file
+    $('[data-stab-download]', stab).addEventListener('click', () => { if (links) saveFile(links.full); else showForm(true); });
+    $('[data-stab-back]', stab).addEventListener('click', () => showForm(false));
+    form.addEventListener('rd:sent', e => {
+      links = e.detail.links;
+      $$('[data-report-link]', stab).forEach(a => { a.href = links[a.dataset.reportLink]; });
+      saveFile(links.full);
+    });
   }
 
   /* ======================================================================

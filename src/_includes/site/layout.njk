@@ -90,6 +90,9 @@
   {#- Chapter marker: the section you're in, bottom left, with how far down the page you are -#}
   <div class="rd-chapter" aria-hidden="true" data-chapter-hud><i class="rd-chapter-dot"></i><span class="rd-chapter-n"></span><span class="rd-chapter-label"></span><span class="rd-chapter-bar"><i></i></span></div>
   {% include "site/footer.njk" %}
+  {%- if page.url != "/2027-marketing-report/" %}
+  {% include "site/study-tab.njk" %}
+  {%- endif %}
 
   <div class="rd-curtain" aria-hidden="true"><div class="rd-curtain-sheet"></div></div>
 

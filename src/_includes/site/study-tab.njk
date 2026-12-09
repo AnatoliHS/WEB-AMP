@@ -1,0 +1,67 @@
+{#- Study 2027 tab: a slim amber tab on the right edge of phones and tablets (where the nav's "Study 2027" link is
+    folded into the menu). Tap or drag it to pull out a preview of the study; "Download the PDF" slides in the same form
+    as the Study page (/api/report), with a back button. Not on the Study page itself. Drawn and run by rd.js; without
+    JS it stays hidden. -#}
+<div class="rd-stab" data-stab hidden>
+  <div class="rd-stab-scrim" data-stab-scrim></div>
+  <aside class="rd-stab-drawer" id="rd-stab" aria-label="The 2027 study" data-stab-drawer data-lenis-prevent>
+    <button type="button" class="rd-stab-tab" aria-expanded="false" aria-controls="rd-stab" data-stab-tab>
+      <span>Study 2027</span>
+    </button>
+    <div class="rd-stab-panel" data-stab-panel inert>
+      <button type="button" class="rd-stab-close" aria-label="Close" data-stab-close>×</button>
+      <div class="rd-stab-view rd-stab-preview" data-stab-preview>
+        <img class="rd-stab-art" data-src="/rd/art/study-hero.webp" alt="" width="1200" height="1200">
+        <div class="rd-stab-body">
+          <span class="rd-stab-k">The 2027 study</span>
+          <h2 class="rd-stab-h">Reach your market in <em>2027.</em></h2>
+          <p>What is changing in marketing, advertising, websites, social and creative in Canada, and what to do about it.</p>
+          <a href="/2027-marketing-report/" class="rd-btn rd-stab-go">Open the study <span class="rd-btn-arrow" aria-hidden="true">→</span></a>
+          <button type="button" class="rd-stab-ghost" data-stab-download>Download the PDF <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+      <div class="rd-stab-view rd-stab-formview" data-stab-formview>
+        <button type="button" class="rd-stab-back" data-stab-back><span aria-hidden="true">←</span> Back</button>
+        <form class="rd-form" action="/api/report" method="post" novalidate data-contact-form data-fallback-email="{{ contact.email }}">
+          <div>
+            <h2 class="rd-stab-h">Get the <em>study.</em></h2>
+            <p class="rd-sub">Tell us who you are and your download starts right away.</p>
+          </div>
+          <input type="hidden" name="doc" value="full">
+          <div class="rd-field">
+            <label for="rd-s-name">Name</label>
+            <input id="rd-s-name" name="name" type="text" autocomplete="name" required>
+            <p class="rd-error" aria-live="polite"></p>
+          </div>
+          <div class="rd-field">
+            <label for="rd-s-email">Email</label>
+            <input id="rd-s-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required>
+            <p class="rd-error" aria-live="polite"></p>
+          </div>
+          <div class="rd-field">
+            <label for="rd-s-company">Company name</label>
+            <input id="rd-s-company" name="company" type="text" autocomplete="organization" required>
+            <p class="rd-error" aria-live="polite"></p>
+          </div>
+          <div data-turnstile data-sitekey="{{ contact.turnstileSiteKey }}"></div>
+          <div class="rd-form-error" role="alert" hidden></div>
+          <button type="submit" class="rd-btn rd-form-submit">Download</button>
+          <p class="rd-small">We use your details as set out in our <a href="/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</p>
+          <div class="rd-form-success" role="status" tabindex="-1" hidden>
+            <p class="rd-form-success-title">Thank <em>you.</em></p>
+            <p>Your download has started. Here are both documents:</p>
+            <ul class="rd-stab-links">
+              <li><a data-report-link="full" download>The full report <span aria-hidden="true">↓</span></a></li>
+              <li><a data-report-link="tldr" download>The TLDR <span aria-hidden="true">↓</span></a></li>
+            </ul>
+            <a href="/2027-marketing-report/" class="rd-stab-ghost">Open the study <span aria-hidden="true">→</span></a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </aside>
+</div>
+{%- if noContact %}
+{#- The footer loads Turnstile only where it has a form; this tab needs it everywhere it appears -#}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{%- endif %}
