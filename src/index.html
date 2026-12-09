@@ -15,15 +15,18 @@ description: "AMP turns one real client project into a case study film, a conten
         <source src="/hero.mp4" type="video/mp4">
       </video>
     </div>
-    {#- The circle starts as the AMP logo with its radio waves (grainy stills, drawn by
-        utils/redesign-hero-art.mjs); the first scroll fades both away to the reel.
+    {#- The circle starts as the AMP logo (a grainy still, drawn by
+        utils/redesign-hero-art.mjs); the first scroll fades it away to the reel.
         (The spot is what rd.js measures for the circle, so only its children move.) -#}
     <div class="rd-ohero-spot" aria-hidden="true" data-orb-spot>
-      <img class="rd-waves" src="/rd/art/waves.webp" alt="" width="1980" height="1980" fetchpriority="high">
       <img class="rd-ohero-logo" src="/rd/art/logo.webp" alt="" width="900" height="900" fetchpriority="high">
     </div>
     <div class="rd-ohero-copy rd-wrap">
-      <h1 class="rd-mega" data-split>Turn your best work into your best <em>salesperson.</em></h1>
+      <h1 class="rd-mega rd-cycle" data-cycle aria-label="Proof. Leads. Booked.">
+        <span aria-hidden="true">Proof<em>.</em></span>
+        <span aria-hidden="true">Leads<em>.</em></span>
+        <span aria-hidden="true">Booked<em>.</em></span>
+      </h1>
       <div class="rd-ohero-foot">
         <p class="rd-lead" data-reveal>For established and new service businesses, trades, manufacturers and B2B companies ready to grow beyond referrals.</p>
         <div class="rd-actions" data-reveal style="--d: .15s">

@@ -141,6 +141,54 @@
     }, 2400);
   });
 
+  /* Home hero title: the words take turns, letter by letter. Each letter rises in fast and settles (expo out), then
+     leaves out the top slow and speeding up (expo in), 35ms behind the one before it. */
+  const cycle = $('[data-cycle]');
+  const cycleWords = cycle ? $$(':scope > span', cycle) : [];
+  if (cycleWords.length > 1 && !reduced && Element.prototype.animate) {
+    const letters = cycleWords.map(word => {
+      const out = [];
+      const split = node => [...node.childNodes].forEach(child => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          [...child.textContent].forEach(ch => {
+            const c = document.createElement('span');
+            c.className = 'rd-c';
+            c.textContent = ch;
+            out.push(c);
+            frag.append(c);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1) {
+          split(child);
+        }
+      });
+      split(word);
+      return out;
+    });
+    cycle.classList.add('is-live');
+    const IN = 'cubic-bezier(.16, 1, .3, 1)', OUT = 'cubic-bezier(.7, 0, .84, 0)';
+    const roll = (cs, from, to, duration, easing, start) => cs.forEach((c, j) =>
+      c.animate([{ transform: `translateY(${from})` }, { transform: `translateY(${to})` }],
+        { duration, easing, delay: start + j * 35, fill: 'both' }));
+    let i = -1;
+    let onScreen = true;
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(cycle);
+    const step = () => {
+      const prev = i;
+      i = (i + 1) % cycleWords.length;
+      if (prev >= 0) roll(letters[prev], '0', '-1.25em', 450, OUT, 0);
+      letters[i].forEach(c => c.getAnimations().forEach(a => a.cancel()));
+      cycleWords[i].classList.add('is-shown');
+      roll(letters[i], '1.25em', '0', 600, IN, prev >= 0 ? 320 : 0);
+    };
+    // The first word rolls in once the page is uncovered, then a new one every 2.4s while the hero is in view
+    setTimeout(() => {
+      step();
+      setInterval(() => { if (!document.hidden && onScreen) step(); }, 2400);
+    }, root.classList.contains('rd-arriving') ? 650 : 200);
+  }
+
   /* ---------- Reveal on scroll ([data-reveal], [data-split], counters) ---------- */
   const countUp = el => {
     const to = parseFloat(el.dataset.count);
@@ -303,7 +351,6 @@
       st.setProperty('--y', cy.toFixed(1) + 'px');
       const rNow = r0 + (rMax - r0) * smooth(clamp(p / 0.85));
       st.setProperty('--r', rNow.toFixed(1) + 'px');
-      st.setProperty('--k', (rNow / r0).toFixed(4)); // how many times the circle has grown: the waves ride out with it
     }
 
     if (!reduced) {
