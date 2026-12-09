@@ -267,6 +267,8 @@ body.rd-menu-open .rd-nav .rd-menu-btn-icon i { background: var(--ink); }
 .rd-cycle.is-live > span { grid-area: 1 / 1; white-space: nowrap; }
 .rd-cycle.is-live > span:not(.is-shown) { visibility: hidden; }
 .rd-cycle .rd-c { display: inline-block; will-change: transform; }
+/* One short word at a time, so it can run about a quarter larger than the other headlines */
+.rd-ohero-copy .rd-cycle { font-size: clamp(5.25rem, 13vw, 15.5rem); }
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal], .js [data-split] .rd-w { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
@@ -287,9 +289,12 @@ body.rd-menu-open .rd-nav .rd-menu-btn-icon i { background: var(--ink); }
   position: absolute; right: calc(10vw - var(--grow)); top: calc(18svh - var(--grow));
   width: calc(var(--s) * 2); aspect-ratio: 1; pointer-events: none; z-index: 1;
 }
-/* The logo fills the circle, then fades (and swells a little) on the first scroll to show the reel underneath */
-.rd-ohero-logo {
-  position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); border-radius: 50%;
+/* The halftone circle sits on the spot, its fading outer dots overhanging it by 10% on each side (the art runs to 1.2
+   radii). A disc of the page's black behind it hides the reel between the dots. Both fade (and swell a little) on the
+   first scroll to show the reel underneath. */
+.rd-ohero-spot::before { content: ""; position: absolute; inset: -1px; border-radius: 50%; background: var(--ink); }
+.rd-ohero-logo { position: absolute; inset: -10%; width: 120%; height: 120%; max-width: none; }
+.rd-ohero-spot::before, .rd-ohero-logo {
   opacity: clamp(0, calc(1 - var(--p, 0) * 9), 1);
   transform: scale(calc(1 + var(--p, 0) * 0.6));
   filter: blur(calc(var(--p, 0) * 40px));
@@ -316,7 +321,10 @@ body.rd-menu-open .rd-nav .rd-menu-btn-icon i { background: var(--ink); }
   position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: clamp(1.5rem, 4svh, 3rem);
   display: flex; justify-content: space-between; align-items: end; gap: 1.5rem;
   opacity: calc((var(--p, 0) - 0.75) * 4); color: var(--paper);
+  pointer-events: none; /* while hidden it sits over the hero's buttons, so it takes no clicks or hovers */
 }
+.rd-ohero.is-cap .rd-ohero-cap a { pointer-events: auto; }
+.rd-ohero.is-cap .rd-ohero-copy { pointer-events: none; }
 .rd-ohero-cap b { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.05em; line-height: 0.95; }
 .rd-ohero-cap b span { display: block; color: rgba(246, 243, 238, 0.6); }
 @media (max-width: 800px) {
@@ -327,7 +335,7 @@ body.rd-menu-open .rd-nav .rd-menu-btn-icon i { background: var(--ink); }
 }
 /* Short phones (an SE with its browser bars): the headline alone nearly fills the screen, so it steps down a size */
 @media (max-width: 800px) and (max-height: 620px) {
-  .rd-ohero-copy .rd-mega { font-size: 2.85rem; }
+  .rd-ohero-copy .rd-mega { font-size: 4.4rem; }
   .rd-ohero-spot { --s: min(56vw, 24svh); }
   .rd-ohero-cap { flex-direction: column; align-items: start; }
 }

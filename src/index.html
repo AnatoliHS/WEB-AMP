@@ -15,11 +15,11 @@ description: "AMP turns one real client project into a case study film, a conten
         <source src="/hero.mp4" type="video/mp4">
       </video>
     </div>
-    {#- The circle starts as the AMP logo (a grainy still, drawn by
+    {#- The circle starts as the logo's stripes printed in halftone dots (a grainy still, drawn by
         utils/redesign-hero-art.mjs); the first scroll fades it away to the reel.
         (The spot is what rd.js measures for the circle, so only its children move.) -#}
     <div class="rd-ohero-spot" aria-hidden="true" data-orb-spot>
-      <img class="rd-ohero-logo" src="/rd/art/logo.webp" alt="" width="900" height="900" fetchpriority="high">
+      <img class="rd-ohero-logo" src="/rd/art/halftone.webp" alt="" width="2000" height="2000" fetchpriority="high">
     </div>
     <div class="rd-ohero-copy rd-wrap">
       <h1 class="rd-mega rd-cycle" data-cycle aria-label="Proof. Leads. Booked.">

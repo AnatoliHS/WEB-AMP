@@ -1,4 +1,4 @@
-// Draws the redesign's grainy images (the heroes, the six posters, the four card faces, the footer, the Solutions ribbon and the Approach panels) into src/assets/rd/art/.
+// Draws the redesign's grainy images (the heroes, the home hero's halftone circle, the six posters, the four card faces, the footer, the Solutions ribbon and the Approach panels) into src/assets/rd/art/.
 // Needs sharp:  npm i --no-save sharp && node utils/redesign-hero-art.mjs
 // (or point SHARP at an installed copy: SHARP=/path/to/node_modules/sharp/lib/index.js)
 import { unlink, writeFile } from 'node:fs/promises';
@@ -116,12 +116,22 @@ let y = 2.2;
 });
 await bake('sunrise', svg('-48 -48 96 74', sun, 1480 / 1920), 1000, 66, 771);
 
-// Home: the logo, and the radio waves around it (the box is 2.2 logo widths across; the logo's radius is 1).
-// The logo stays clean (no grain); only the waves are grainy.
-await sharp('src/assets/images/amp-logo.png').resize(900, 900).webp({ lossless: true }).toFile(OUT + 'logo.webp');
-const rings = [[AMBER, 1.2, .085, 1], [ORANGE, 1.46, .07, .85], [RED, 1.72, .055, .7], [SAND, 1.98, .035, .3]].map(([s, r, w, o]) =>
-  `<circle cx="0" cy="0" r="${r}" fill="none" stroke="${s}" stroke-width="${w}" stroke-opacity="${o}"/>`).join('');
-await bake('waves', svg('-2.2 -2.2 4.4 4.4', rings), 1980, 55);
+// Home: the logo's diagonal stripes (black, red, orange, amber, sand) printed as halftone dots on a 45° screen, with
+// no lettering. Full dots in the middle, shrinking away past the rim. The circle's radius is 1; the box runs to 1.2 so
+// the fading dots have room (in rd.css the image overhangs the logo's spot by 10% on each side).
+{
+  const S2 = Math.SQRT1_2, sp = 1 / 17;
+  const bands = [['#2c2424', -9, -.59], [RED, -.59, -.19], [ORANGE, -.19, .21], [AMBER, .21, .61], [SAND, .61, 9]];
+  let dots = '';
+  for (let u = -24; u <= 24; u++) for (let v = -24; v <= 24; v++) {
+    const x = (u - v) * sp * S2, y = (u + v) * sp * S2, d = Math.hypot(x, y);
+    const f = Math.min(1, Math.max(0, (1.18 - d) / .42)) ** .8;
+    if (d > 1.18 || f < .05) continue;
+    const t = (x + y) * S2, color = bands.find(([, a, b]) => t >= a && t < b)[0];
+    dots += `<circle cx="${x.toFixed(4)}" cy="${y.toFixed(4)}" r="${(sp * .52 * f).toFixed(4)}" fill="${color}"/>`;
+  }
+  await bake('halftone', svg('-1.2 -1.2 2.4 2.4', dots), 2000, 14);
+}
 
 // The six posters (homepage, "What you get"). The same stripes run through all six at the same height, so a row reads as
 // one picture; each poster's art sits on top of them. Drawn on a 100 x 100 square.

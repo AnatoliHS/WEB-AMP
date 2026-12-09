@@ -347,6 +347,7 @@
       const rMax = Math.hypot(Math.max(cx, stage.width - cx), Math.max(cy, stage.height - cy));
       const st = orb.style;
       st.setProperty('--p', p.toFixed(4));
+      orb.classList.toggle('is-cap', p > 0.8); // the caption takes clicks only once it has faded in
       st.setProperty('--x', cx.toFixed(1) + 'px');
       st.setProperty('--y', cy.toFixed(1) + 'px');
       const rNow = r0 + (rMax - r0) * smooth(clamp(p / 0.85));
